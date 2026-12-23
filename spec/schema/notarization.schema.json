@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/notarization.schema.json",
+  "title": "OSG Tech Notarization",
+  "description": "Module 04 notarization envelope binding a content-addressed OSG subject to signatures, transparency-log anchors, hardware/TEE/silicon attestations, cosignatures, and runtime stack digests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "subject_id",
+    "subject_kind",
+    "notarized_at",
+    "signers",
+    "anchors",
+    "attestations",
+    "cosignatures"
+  ],
+  "properties": {
+    "schema": { "const": "osg.notarization/1" },
+    "subject_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "subject_kind": {
+      "type": "string",
+      "enum": [
+        "artifact",
+        "bundle",
+        "receipt",
+        "fact",
+        "panel_run",
+        "decision",
+        "court_order",
+        "model_manifest",
+        "inference_proof",
+        "fault_proof",
+        "rift_alert",
+        "law_vector"
+      ]
+    },
+    "notarized_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "signers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alg", "key_id", "value"],
+        "properties": {
+          "alg": { "const": "ed25519" },
+          "key_id": { "type": "string", "pattern": "^ed25519:[0-9a-f]{64}$" },
+          "value": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "stack": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "engine_wasm_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "bundle_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "model_digest": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+        "input_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["fact_id", "portal_id", "policy_digest"],
+            "properties": {
+              "fact_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+              "portal_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$" },
+              "policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["log_type", "log_id", "checkpoint", "leaf_index", "tree_size", "inclusion_proof"],
+        "properties": {
+          "log_type": { "type": "string", "enum": ["envelope-log"] },
+          "log_id": { "type": "string", "minLength": 1 },
+          "checkpoint": { "type": "string", "minLength": 1 },
+          "leaf_index": { "type": "integer", "minimum": 0 },
+          "tree_size": { "type": "integer", "minimum": 1 },
+          "inclusion_proof": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          }
+        }
+      }
+    },
+    "attestations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "type", "subject", "binding", "evidence", "enclave_sig"],
+        "properties": {
+          "schema": { "const": "envelope.attestation/1" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "aws-nitro/1",
+              "hardwired-asic/1",
+              "amd-sev-snp/1",
+              "intel-tdx/1",
+              "nvidia-gpu/1"
+            ]
+          },
+          "subject": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "binding": { "type": "string", "enum": ["report-data", "enclave-key"] },
+          "evidence": { "type": "string", "minLength": 1 },
+          "enclave_sig": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "cosignatures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "subject", "key_id", "value"],
+        "properties": {
+          "schema": { "const": "envelope.cosignature/1" },
+          "subject": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "key_id": { "type": "string", "pattern": "^ed25519:[0-9a-f]{64}$" },
+          "value": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "chain_anchors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chain_id",
+          "tx_or_block_ref",
+          "anchored_root",
+          "leaf_index",
+          "tree_size",
+          "inclusion_proof",
+          "confirmed_at"
+        ],
+        "properties": {
+          "chain_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9:._-]{0,63}$" },
+          "tx_or_block_ref": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "anchored_root": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "leaf_index": { "type": "integer", "minimum": 0 },
+          "tree_size": { "type": "integer", "minimum": 1 },
+          "inclusion_proof": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          },
+          "confirmed_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          }
+        }
+      }
+    }
+  }
+}

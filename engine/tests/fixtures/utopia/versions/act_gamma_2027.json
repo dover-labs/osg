@@ -1,0 +1,22 @@
+{
+  "amending_act": "act_gamma_2027",
+  "target_act": "act_alpha_2025",
+  "title": "Act Gamma 2027",
+  "dates": {
+    "signed": "2026-12-15",
+    "published": "2026-12-20",
+    "in_force": "2027-01-01",
+    "effect_start": "2027-01-01",
+    "recorded": "2026-12-12"
+  },
+  "adds": [],
+  "changes": [],
+  "revokes": [
+    {
+      "address_id": "act_alpha_2025:art.4",
+      "revoked_from": "2027-01-01",
+      "source_provision": "act_gamma_2027:art.1",
+      "summary": "Revokes temporary surcharge."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/court_order.schema.json",
+  "title": "OSG Court Order",
+  "description": "Module 02 notarized court order emitting a Module 01 court_flag or fork closure back into the normative layer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "order_id",
+    "case_id",
+    "level",
+    "authority_id",
+    "order_kind",
+    "sig_set",
+    "notarization"
+  ],
+  "properties": {
+    "schema": { "const": "osg.court-order/1" },
+    "order_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+    "case_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+    "level": { "type": "integer", "minimum": 1 },
+    "authority_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+    "order_kind": { "type": "string", "enum": ["court_flag", "closure"] },
+    "fork_id": { "type": ["string", "null"], "minLength": 1 },
+    "court_flag": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "court_flag.schema.json" }
+      ]
+    },
+    "closure": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "closure.schema.json" }
+      ]
+    },
+    "sig_set": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["alg", "key_id", "value"],
+        "properties": {
+          "alg": { "const": "ed25519" },
+          "key_id": { "type": "string", "pattern": "^ed25519:[0-9a-f]{64}$" },
+          "value": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "notarization": { "$ref": "notarization.schema.json" }
+  }
+}

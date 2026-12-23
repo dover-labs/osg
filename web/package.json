@@ -1,0 +1,10 @@
+{
+  "name": "osg-web-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3"
+  }
+}

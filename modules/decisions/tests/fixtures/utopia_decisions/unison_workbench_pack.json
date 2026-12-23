@@ -1,0 +1,991 @@
+{
+  "counterfactual_request": {
+    "baseline_bundle": {
+      "constants_jsonl": "{\"name\": \"legacy_start_date\", \"value\": \"2024-01-01\", \"unit\": \"date\", \"address\": \"act_alpha_2025:art.1\", \"description\": \"Entry into force of base Act Alpha.\"}\n{\"name\": \"base_bond_crd\", \"value\": \"100000.00\", \"unit\": \"CRD\", \"address\": \"act_alpha_2025:art.1\", \"description\": \"Base statutory bond in Utopia Credits.\"}\n{\"name\": \"extra_license_crd\", \"value\": \"25000.00\", \"unit\": \"CRD\", \"address\": \"act_alpha_2025:art.2\", \"description\": \"Incremental bond per active license tag.\"}\n{\"name\": \"surcharge_crd\", \"value\": \"10000.00\", \"unit\": \"CRD\", \"address\": \"act_alpha_2025:art.4\", \"description\": \"Temporary statutory surcharge.\"}\n{\"name\": \"tier_discount_ratio\", \"value\": \"0.50\", \"unit\": \"ratio\", \"address\": \"act_alpha_2025:art.3\", \"description\": \"50% reduced rate for qualifying branch.\"}\n{\"name\": \"high_risk_multiplier\", \"value\": \"1.50\", \"unit\": \"ratio\", \"address\": \"act_alpha_2025:art.3\", \"description\": \"150% multiplier for high risk band.\"}\n{\"name\": \"standard_risk_multiplier\", \"value\": \"1.00\", \"unit\": \"ratio\", \"address\": \"act_alpha_2025:art.3\", \"description\": \"100% multiplier for normal risk band.\"}\n{\"name\": \"foreign_bond_gld\", \"value\": \"1000.00\", \"unit\": \"GLD\", \"address\": \"act_alpha_2025:art.1\", \"description\": \"Foreign unit constant for unit-mismatch testing.\"}\n",
+      "evidence_jsonl": "{\"date\": \"2025-03-01\", \"id\": \"ev_u01_guide\", \"kind\": \"commentary\", \"mode\": \"states\", \"publisher\": \"Utopia Guild\", \"publisher_type\": \"law firm\", \"quote\": \"Standard entities apply the reduced rate until Act Beta.\", \"reads\": [\"act_alpha_2025:art.3\"], \"stale\": false, \"supports\": {\"branch\": \"reduced_rate\", \"fork_id\": \"U01_bond_multiplier\"}, \"url\": \"https://example.invalid/u01\", \"in_scope_subjects\": [\"standard\"]}\n",
+      "forks_jsonl": "{\"id\": \"U01_bond_multiplier\", \"question\": \"Does the reduced 50% ratio apply to the base bond before Act Beta closure?\", \"opened\": \"2024-01-01\", \"provisions\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.3\"], \"branches\": [{\"id\": \"full_rate\", \"reading\": \"Full base bond applies without discount.\", \"obligation_rank\": 100000}, {\"id\": \"reduced_rate\", \"reading\": \"Half base bond applies under art. 3.\", \"obligation_rank\": 50000}], \"subjects\": {\"standard\": {\"level\": 5, \"state\": \"closed\", \"working_branch\": \"full_rate\", \"pre_closure\": {\"level\": 2, \"state\": \"open\", \"working_branch\": \"reduced_rate\", \"owner_reviewed\": true}}, \"exempt\": {\"level\": 5, \"state\": \"closed\", \"working_branch\": \"full_rate\", \"pre_closure\": {\"level\": 0, \"state\": \"open\", \"working_branch\": null, \"owner_reviewed\": false}}}, \"evidence\": [\"ev_u01_guide\"], \"canons\": [], \"owner_reviewed\": true, \"closure\": {\"act\": \"act_beta_2026:art.1\", \"author\": \"council_utopia\", \"operation\": \"resolve\", \"scope\": \"everyone\", \"source\": \"https://example.invalid/act-beta\", \"valid_from\": \"2026-06-01\", \"target_branch\": \"full_rate\"}, \"court\": null}\n",
+      "jurisdiction_json": "{\n  \"id\": \"utopia\",\n  \"parent\": null,\n  \"official_record\": {\n    \"name\": \"Utopia Official Gazette\",\n    \"abbreviation\": \"UOG\",\n    \"description\": \"Synthetic official record for engine generality testing.\",\n    \"url\": \"https://example.invalid/utopia-gazette\"\n  },\n  \"act_kinds\": [\n    {\n      \"id\": \"council_order\",\n      \"name\": \"Council Order\",\n      \"rank\": 1,\n      \"closes_fork\": true,\n      \"description\": \"Primary binding order issued by the Utopia Regulatory Council.\"\n    }\n  ],\n  \"authorities\": [\n    {\n      \"id\": \"council_utopia\",\n      \"name\": \"Utopia Regulatory Council\",\n      \"act_kinds\": [\"Council Order\"],\n      \"can_close_acts\": [\"act_alpha_2025\", \"act_beta_2026\"]\n    }\n  ],\n  \"tie_rules\": [\n    {\n      \"id\": \"same_publisher_later_prevails\",\n      \"description\": \"Later publication from the same publisher prevails.\"\n    }\n  ]\n}\n",
+      "provisions_jsonl": "{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"1\"}, \"address_id\": \"act_alpha_2025:art.1\", \"text\": \"Base licensing bond for regulated entities.\", \"valid_from\": \"2024-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"2\"}, \"address_id\": \"act_alpha_2025:art.2\", \"text\": \"Additional bond per active license tag.\", \"valid_from\": \"2024-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"3\"}, \"address_id\": \"act_alpha_2025:art.3\", \"text\": \"Risk band schedule and reduction ratio.\", \"valid_from\": \"2024-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"4\"}, \"address_id\": \"act_alpha_2025:art.4\", \"text\": \"Temporary surcharge provision added by Act Beta and revoked by Act Gamma.\", \"valid_from\": \"2026-06-01\", \"valid_to\": \"2026-12-31\", \"version\": \"v2_act_beta_2026\"}\n{\"address\": {\"act\": \"act_beta_2026\", \"article\": \"1\"}, \"address_id\": \"act_beta_2026:art.1\", \"text\": \"Act Beta resolves U01 and introduces temporary surcharge.\", \"valid_from\": \"2026-06-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_gamma_2027\", \"article\": \"1\"}, \"address_id\": \"act_gamma_2027:art.1\", \"text\": \"Act Gamma revokes the temporary surcharge.\", \"valid_from\": \"2027-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n",
+      "rule_json": "{\n  \"format_version\": \"0.1\",\n  \"id\": \"utopia_licensing_bond\",\n  \"description\": \"Synthetic jurisdiction bond rule testing subjects, fork closure, lookup, and revocation.\",\n  \"subjects\": {\n    \"input_field\": \"entity_class\",\n    \"allowed\": [\"standard\", \"exempt\"],\n    \"default\": \"standard\",\n    \"inferred\": []\n  },\n  \"inputs\": [\n    {\n      \"name\": \"entity_class\",\n      \"type\": \"string\",\n      \"nullable\": true,\n      \"allowed\": [\"standard\", \"exempt\"],\n      \"default\": null,\n      \"addresses\": [\"act_alpha_2025:art.1\"]\n    },\n    {\n      \"name\": \"license_tags\",\n      \"type\": \"string_list\",\n      \"allowed\": [\"custody\", \"clearing\", \"settlement\"],\n      \"default\": [],\n      \"addresses\": [\"act_alpha_2025:art.2\"]\n    },\n    {\n      \"name\": \"risk_band\",\n      \"type\": \"string\",\n      \"allowed\": [\"normal\", \"high\"],\n      \"default\": \"normal\",\n      \"addresses\": [\"act_alpha_2025:art.3\"]\n    }\n  ],\n  \"unmodeled\": {\n    \"when\": {\n      \"op\": \"compare\",\n      \"cmp\": \"lt\",\n      \"addresses\": [\"act_alpha_2025:art.1\"],\n      \"left\": {\n        \"op\": \"eval_date\",\n        \"addresses\": [\"act_alpha_2025:art.1\"]\n      },\n      \"right\": {\n        \"op\": \"const\",\n        \"name\": \"legacy_start_date\",\n        \"addresses\": [\"act_alpha_2025:art.1\"]\n      }\n    },\n    \"regime\": \"pre_act_alpha\",\n    \"step\": \"pre_act_alpha_unmodeled\",\n    \"addresses\": [\"act_alpha_2025:art.1\"]\n  },\n  \"forks\": [\n    {\n      \"fork_id\": \"U01_bond_multiplier\",\n      \"when\": {\n        \"op\": \"compare\",\n        \"cmp\": \"ge\",\n        \"addresses\": [\"act_alpha_2025:art.1\"],\n        \"left\": {\n          \"op\": \"eval_date\",\n          \"addresses\": [\"act_alpha_2025:art.1\"]\n        },\n        \"right\": {\n          \"op\": \"const\",\n          \"name\": \"legacy_start_date\",\n          \"addresses\": [\"act_alpha_2025:art.1\"]\n        }\n      }\n    }\n  ],\n  \"bindings\": [\n    {\n      \"name\": \"base_adjusted\",\n      \"expr\": {\n        \"op\": \"fork\",\n        \"fork_id\": \"U01_bond_multiplier\",\n        \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.3\"],\n        \"branches\": {\n          \"full_rate\": {\n            \"op\": \"const\",\n            \"name\": \"base_bond_crd\",\n            \"addresses\": [\"act_alpha_2025:art.1\"]\n          },\n          \"reduced_rate\": {\n            \"op\": \"multiply\",\n            \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.3\"],\n            \"left\": {\n              \"op\": \"const\",\n              \"name\": \"base_bond_crd\",\n              \"addresses\": [\"act_alpha_2025:art.1\"]\n            },\n            \"right\": {\n              \"op\": \"const\",\n              \"name\": \"tier_discount_ratio\",\n              \"addresses\": [\"act_alpha_2025:art.3\"]\n            }\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"license_addon\",\n      \"expr\": {\n        \"op\": \"multiply\",\n        \"addresses\": [\"act_alpha_2025:art.2\"],\n        \"left\": {\n          \"op\": \"const\",\n          \"name\": \"extra_license_crd\",\n          \"addresses\": [\"act_alpha_2025:art.2\"]\n        },\n        \"right\": {\n          \"op\": \"count\",\n          \"addresses\": [\"act_alpha_2025:art.2\"],\n          \"collection\": {\n            \"op\": \"input\",\n            \"name\": \"license_tags\",\n            \"addresses\": [\"act_alpha_2025:art.2\"]\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"risk_factor\",\n      \"expr\": {\n        \"op\": \"lookup\",\n        \"addresses\": [\"act_alpha_2025:art.3\"],\n        \"key\": {\n          \"op\": \"input\",\n          \"name\": \"risk_band\",\n          \"addresses\": [\"act_alpha_2025:art.3\"]\n        },\n        \"table\": {\n          \"normal\": {\n            \"op\": \"const\",\n            \"name\": \"standard_risk_multiplier\",\n            \"addresses\": [\"act_alpha_2025:art.3\"]\n          },\n          \"high\": {\n            \"op\": \"const\",\n            \"name\": \"high_risk_multiplier\",\n            \"addresses\": [\"act_alpha_2025:art.3\"]\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"surcharge_active\",\n      \"expr\": {\n        \"op\": \"in_effect\",\n        \"target\": \"act_alpha_2025:art.4\",\n        \"addresses\": [\"act_alpha_2025:art.4\"]\n      }\n    },\n    {\n      \"name\": \"surcharge_amount\",\n      \"expr\": {\n        \"op\": \"if\",\n        \"addresses\": [\"act_alpha_2025:art.4\"],\n        \"cond\": {\n          \"op\": \"ref\",\n          \"name\": \"surcharge_active\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        },\n        \"then\": {\n          \"op\": \"const\",\n          \"name\": \"surcharge_crd\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        },\n        \"else\": {\n          \"op\": \"literal\",\n          \"value\": 0,\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        }\n      }\n    },\n    {\n      \"name\": \"total_bond\",\n      \"expr\": {\n        \"op\": \"add\",\n        \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.2\", \"act_alpha_2025:art.3\"],\n        \"args\": [\n          {\n            \"op\": \"multiply\",\n            \"addresses\": [\"act_alpha_2025:art.3\"],\n            \"left\": {\n              \"op\": \"add\",\n              \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.2\"],\n              \"args\": [\n                {\n                  \"op\": \"ref\",\n                  \"name\": \"base_adjusted\",\n                  \"addresses\": [\"act_alpha_2025:art.1\"]\n                },\n                {\n                  \"op\": \"ref\",\n                  \"name\": \"license_addon\",\n                  \"addresses\": [\"act_alpha_2025:art.2\"]\n                }\n              ]\n            },\n            \"right\": {\n              \"op\": \"ref\",\n              \"name\": \"risk_factor\",\n              \"addresses\": [\"act_alpha_2025:art.3\"]\n            }\n          },\n          {\n            \"op\": \"ref\",\n            \"name\": \"surcharge_amount\",\n            \"addresses\": [\"act_alpha_2025:art.4\"]\n          }\n        ]\n      }\n    }\n  ],\n  \"regime\": {\n    \"op\": \"if\",\n    \"addresses\": [\"act_beta_2026:art.1\"],\n    \"cond\": {\n      \"op\": \"in_effect\",\n      \"target\": \"act_beta_2026\",\n      \"addresses\": [\"act_beta_2026:art.1\"]\n    },\n    \"then\": {\n      \"op\": \"literal\",\n      \"value\": \"act_alpha_amended_by_beta\",\n      \"addresses\": [\"act_beta_2026:art.1\"]\n    },\n    \"else\": {\n      \"op\": \"literal\",\n      \"value\": \"act_alpha_original\",\n      \"addresses\": [\"act_alpha_2025:art.1\"]\n    }\n  },\n  \"outputs\": {\n    \"primary\": [\n      {\n        \"name\": \"required_bond_crd\",\n        \"type\": \"amount\",\n        \"unit\": \"CRD\",\n        \"expr\": {\n          \"op\": \"ref\",\n          \"name\": \"total_bond\",\n          \"addresses\": [\"act_alpha_2025:art.1\"]\n        }\n      }\n    ],\n    \"extra\": [\n      {\n        \"name\": \"surcharge_provision_in_effect\",\n        \"type\": \"bool\",\n        \"unmodeled_value\": false,\n        \"expr\": {\n          \"op\": \"ref\",\n          \"name\": \"surcharge_active\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        },\n        \"unresolved_expr\": {\n          \"op\": \"in_effect\",\n          \"target\": \"act_alpha_2025:art.4\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        }\n      }\n    ]\n  }\n}\n",
+      "versions": [
+        {
+          "content": "{\n  \"amending_act\": \"act_beta_2026\",\n  \"target_act\": \"act_alpha_2025\",\n  \"title\": \"Act Beta 2026\",\n  \"dates\": {\n    \"signed\": \"2026-05-15\",\n    \"published\": \"2026-05-20\",\n    \"in_force\": \"2026-06-01\",\n    \"effect_start\": \"2026-06-01\",\n    \"recorded\": \"2026-12-12\"\n  },\n  \"adds\": [\n    {\n      \"address_id\": \"act_alpha_2025:art.4\",\n      \"valid_from\": \"2026-06-01\",\n      \"effect_start\": \"2026-06-01\",\n      \"summary\": \"Adds temporary surcharge provision.\"\n    }\n  ],\n  \"changes\": [],\n  \"revokes\": []\n}\n",
+          "name": "act_beta_2026.json"
+        },
+        {
+          "content": "{\n  \"amending_act\": \"act_gamma_2027\",\n  \"target_act\": \"act_alpha_2025\",\n  \"title\": \"Act Gamma 2027\",\n  \"dates\": {\n    \"signed\": \"2026-12-15\",\n    \"published\": \"2026-12-20\",\n    \"in_force\": \"2027-01-01\",\n    \"effect_start\": \"2027-01-01\",\n    \"recorded\": \"2026-12-12\"\n  },\n  \"adds\": [],\n  \"changes\": [],\n  \"revokes\": [\n    {\n      \"address_id\": \"act_alpha_2025:art.4\",\n      \"revoked_from\": \"2027-01-01\",\n      \"source_provision\": \"act_gamma_2027:art.1\",\n      \"summary\": \"Revokes temporary surcharge.\"\n    }\n  ]\n}\n",
+          "name": "act_gamma_2027.json"
+        }
+      ]
+    },
+    "historical_cases": [
+      {
+        "as_of_date": "2026-03-15",
+        "case_id": "HIST-01-STD",
+        "facts": {
+          "entity_class": "standard"
+        },
+        "outcome_field": "required_bond_crd"
+      },
+      {
+        "as_of_date": "2026-03-15",
+        "case_id": "HIST-02-EXEMPT",
+        "facts": {
+          "entity_class": "exempt"
+        },
+        "outcome_field": "required_bond_crd"
+      }
+    ],
+    "proposed_bundle": {
+      "constants_jsonl": "{\"name\": \"legacy_start_date\", \"value\": \"2024-01-01\", \"unit\": \"date\", \"address\": \"act_alpha_2025:art.1\", \"description\": \"Entry into force of base Act Alpha.\"}\n{\"name\": \"base_bond_crd\", \"value\": \"100000.00\", \"unit\": \"CRD\", \"address\": \"act_alpha_2025:art.1\", \"description\": \"Base statutory bond in Utopia Credits.\"}\n{\"name\": \"extra_license_crd\", \"value\": \"25000.00\", \"unit\": \"CRD\", \"address\": \"act_alpha_2025:art.2\", \"description\": \"Incremental bond per active license tag.\"}\n{\"name\": \"surcharge_crd\", \"value\": \"10000.00\", \"unit\": \"CRD\", \"address\": \"act_alpha_2025:art.4\", \"description\": \"Temporary statutory surcharge.\"}\n{\"name\": \"tier_discount_ratio\", \"value\": \"0.50\", \"unit\": \"ratio\", \"address\": \"act_alpha_2025:art.3\", \"description\": \"50% reduced rate for qualifying branch.\"}\n{\"name\": \"high_risk_multiplier\", \"value\": \"1.50\", \"unit\": \"ratio\", \"address\": \"act_alpha_2025:art.3\", \"description\": \"150% multiplier for high risk band.\"}\n{\"name\": \"standard_risk_multiplier\", \"value\": \"1.00\", \"unit\": \"ratio\", \"address\": \"act_alpha_2025:art.3\", \"description\": \"100% multiplier for normal risk band.\"}\n{\"name\": \"foreign_bond_gld\", \"value\": \"1000.00\", \"unit\": \"GLD\", \"address\": \"act_alpha_2025:art.1\", \"description\": \"Foreign unit constant for unit-mismatch testing.\"}\n",
+      "evidence_jsonl": "{\"date\": \"2025-03-01\", \"id\": \"ev_u01_guide\", \"kind\": \"commentary\", \"mode\": \"states\", \"publisher\": \"Utopia Guild\", \"publisher_type\": \"law firm\", \"quote\": \"Standard entities apply the reduced rate until Act Beta.\", \"reads\": [\"act_alpha_2025:art.3\"], \"stale\": false, \"supports\": {\"branch\": \"reduced_rate\", \"fork_id\": \"U01_bond_multiplier\"}, \"url\": \"https://example.invalid/u01\", \"in_scope_subjects\": [\"standard\"]}\n",
+      "forks_jsonl": "{\"branches\":[{\"id\":\"full_rate\",\"obligation_rank\":100000,\"reading\":\"Full base bond applies without discount.\"},{\"id\":\"reduced_rate\",\"obligation_rank\":50000,\"reading\":\"Half base bond applies under art. 3.\"}],\"canons\":[],\"closure\":{\"act\":\"act_beta_2026:art.1\",\"author\":\"council_utopia\",\"operation\":\"resolve\",\"scope\":\"everyone\",\"source\":\"https://example.invalid/act-beta-accelerated\",\"target_branch\":\"full_rate\",\"valid_from\":\"2026-01-01\"},\"court\":null,\"evidence\":[\"ev_u01_guide\"],\"id\":\"U01_bond_multiplier\",\"opened\":\"2024-01-01\",\"owner_reviewed\":true,\"provisions\":[\"act_alpha_2025:art.1\",\"act_alpha_2025:art.3\"],\"question\":\"Does the reduced 50% ratio apply to the base bond before Act Beta closure?\",\"subjects\":{\"exempt\":{\"level\":5,\"pre_closure\":{\"level\":0,\"owner_reviewed\":false,\"state\":\"open\",\"working_branch\":null},\"state\":\"closed\",\"working_branch\":\"full_rate\"},\"standard\":{\"level\":5,\"pre_closure\":{\"level\":2,\"owner_reviewed\":true,\"state\":\"open\",\"working_branch\":\"reduced_rate\"},\"state\":\"closed\",\"working_branch\":\"full_rate\"}}}\n",
+      "jurisdiction_json": "{\n  \"id\": \"utopia\",\n  \"parent\": null,\n  \"official_record\": {\n    \"name\": \"Utopia Official Gazette\",\n    \"abbreviation\": \"UOG\",\n    \"description\": \"Synthetic official record for engine generality testing.\",\n    \"url\": \"https://example.invalid/utopia-gazette\"\n  },\n  \"act_kinds\": [\n    {\n      \"id\": \"council_order\",\n      \"name\": \"Council Order\",\n      \"rank\": 1,\n      \"closes_fork\": true,\n      \"description\": \"Primary binding order issued by the Utopia Regulatory Council.\"\n    }\n  ],\n  \"authorities\": [\n    {\n      \"id\": \"council_utopia\",\n      \"name\": \"Utopia Regulatory Council\",\n      \"act_kinds\": [\"Council Order\"],\n      \"can_close_acts\": [\"act_alpha_2025\", \"act_beta_2026\"]\n    }\n  ],\n  \"tie_rules\": [\n    {\n      \"id\": \"same_publisher_later_prevails\",\n      \"description\": \"Later publication from the same publisher prevails.\"\n    }\n  ]\n}\n",
+      "provisions_jsonl": "{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"1\"}, \"address_id\": \"act_alpha_2025:art.1\", \"text\": \"Base licensing bond for regulated entities.\", \"valid_from\": \"2024-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"2\"}, \"address_id\": \"act_alpha_2025:art.2\", \"text\": \"Additional bond per active license tag.\", \"valid_from\": \"2024-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"3\"}, \"address_id\": \"act_alpha_2025:art.3\", \"text\": \"Risk band schedule and reduction ratio.\", \"valid_from\": \"2024-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_alpha_2025\", \"article\": \"4\"}, \"address_id\": \"act_alpha_2025:art.4\", \"text\": \"Temporary surcharge provision added by Act Beta and revoked by Act Gamma.\", \"valid_from\": \"2026-06-01\", \"valid_to\": \"2026-12-31\", \"version\": \"v2_act_beta_2026\"}\n{\"address\": {\"act\": \"act_beta_2026\", \"article\": \"1\"}, \"address_id\": \"act_beta_2026:art.1\", \"text\": \"Act Beta resolves U01 and introduces temporary surcharge.\", \"valid_from\": \"2026-06-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n{\"address\": {\"act\": \"act_gamma_2027\", \"article\": \"1\"}, \"address_id\": \"act_gamma_2027:art.1\", \"text\": \"Act Gamma revokes the temporary surcharge.\", \"valid_from\": \"2027-01-01\", \"valid_to\": null, \"version\": \"v1_original\"}\n",
+      "rule_json": "{\n  \"format_version\": \"0.1\",\n  \"id\": \"utopia_licensing_bond\",\n  \"description\": \"Synthetic jurisdiction bond rule testing subjects, fork closure, lookup, and revocation.\",\n  \"subjects\": {\n    \"input_field\": \"entity_class\",\n    \"allowed\": [\"standard\", \"exempt\"],\n    \"default\": \"standard\",\n    \"inferred\": []\n  },\n  \"inputs\": [\n    {\n      \"name\": \"entity_class\",\n      \"type\": \"string\",\n      \"nullable\": true,\n      \"allowed\": [\"standard\", \"exempt\"],\n      \"default\": null,\n      \"addresses\": [\"act_alpha_2025:art.1\"]\n    },\n    {\n      \"name\": \"license_tags\",\n      \"type\": \"string_list\",\n      \"allowed\": [\"custody\", \"clearing\", \"settlement\"],\n      \"default\": [],\n      \"addresses\": [\"act_alpha_2025:art.2\"]\n    },\n    {\n      \"name\": \"risk_band\",\n      \"type\": \"string\",\n      \"allowed\": [\"normal\", \"high\"],\n      \"default\": \"normal\",\n      \"addresses\": [\"act_alpha_2025:art.3\"]\n    }\n  ],\n  \"unmodeled\": {\n    \"when\": {\n      \"op\": \"compare\",\n      \"cmp\": \"lt\",\n      \"addresses\": [\"act_alpha_2025:art.1\"],\n      \"left\": {\n        \"op\": \"eval_date\",\n        \"addresses\": [\"act_alpha_2025:art.1\"]\n      },\n      \"right\": {\n        \"op\": \"const\",\n        \"name\": \"legacy_start_date\",\n        \"addresses\": [\"act_alpha_2025:art.1\"]\n      }\n    },\n    \"regime\": \"pre_act_alpha\",\n    \"step\": \"pre_act_alpha_unmodeled\",\n    \"addresses\": [\"act_alpha_2025:art.1\"]\n  },\n  \"forks\": [\n    {\n      \"fork_id\": \"U01_bond_multiplier\",\n      \"when\": {\n        \"op\": \"compare\",\n        \"cmp\": \"ge\",\n        \"addresses\": [\"act_alpha_2025:art.1\"],\n        \"left\": {\n          \"op\": \"eval_date\",\n          \"addresses\": [\"act_alpha_2025:art.1\"]\n        },\n        \"right\": {\n          \"op\": \"const\",\n          \"name\": \"legacy_start_date\",\n          \"addresses\": [\"act_alpha_2025:art.1\"]\n        }\n      }\n    }\n  ],\n  \"bindings\": [\n    {\n      \"name\": \"base_adjusted\",\n      \"expr\": {\n        \"op\": \"fork\",\n        \"fork_id\": \"U01_bond_multiplier\",\n        \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.3\"],\n        \"branches\": {\n          \"full_rate\": {\n            \"op\": \"const\",\n            \"name\": \"base_bond_crd\",\n            \"addresses\": [\"act_alpha_2025:art.1\"]\n          },\n          \"reduced_rate\": {\n            \"op\": \"multiply\",\n            \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.3\"],\n            \"left\": {\n              \"op\": \"const\",\n              \"name\": \"base_bond_crd\",\n              \"addresses\": [\"act_alpha_2025:art.1\"]\n            },\n            \"right\": {\n              \"op\": \"const\",\n              \"name\": \"tier_discount_ratio\",\n              \"addresses\": [\"act_alpha_2025:art.3\"]\n            }\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"license_addon\",\n      \"expr\": {\n        \"op\": \"multiply\",\n        \"addresses\": [\"act_alpha_2025:art.2\"],\n        \"left\": {\n          \"op\": \"const\",\n          \"name\": \"extra_license_crd\",\n          \"addresses\": [\"act_alpha_2025:art.2\"]\n        },\n        \"right\": {\n          \"op\": \"count\",\n          \"addresses\": [\"act_alpha_2025:art.2\"],\n          \"collection\": {\n            \"op\": \"input\",\n            \"name\": \"license_tags\",\n            \"addresses\": [\"act_alpha_2025:art.2\"]\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"risk_factor\",\n      \"expr\": {\n        \"op\": \"lookup\",\n        \"addresses\": [\"act_alpha_2025:art.3\"],\n        \"key\": {\n          \"op\": \"input\",\n          \"name\": \"risk_band\",\n          \"addresses\": [\"act_alpha_2025:art.3\"]\n        },\n        \"table\": {\n          \"normal\": {\n            \"op\": \"const\",\n            \"name\": \"standard_risk_multiplier\",\n            \"addresses\": [\"act_alpha_2025:art.3\"]\n          },\n          \"high\": {\n            \"op\": \"const\",\n            \"name\": \"high_risk_multiplier\",\n            \"addresses\": [\"act_alpha_2025:art.3\"]\n          }\n        }\n      }\n    },\n    {\n      \"name\": \"surcharge_active\",\n      \"expr\": {\n        \"op\": \"in_effect\",\n        \"target\": \"act_alpha_2025:art.4\",\n        \"addresses\": [\"act_alpha_2025:art.4\"]\n      }\n    },\n    {\n      \"name\": \"surcharge_amount\",\n      \"expr\": {\n        \"op\": \"if\",\n        \"addresses\": [\"act_alpha_2025:art.4\"],\n        \"cond\": {\n          \"op\": \"ref\",\n          \"name\": \"surcharge_active\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        },\n        \"then\": {\n          \"op\": \"const\",\n          \"name\": \"surcharge_crd\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        },\n        \"else\": {\n          \"op\": \"literal\",\n          \"value\": 0,\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        }\n      }\n    },\n    {\n      \"name\": \"total_bond\",\n      \"expr\": {\n        \"op\": \"add\",\n        \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.2\", \"act_alpha_2025:art.3\"],\n        \"args\": [\n          {\n            \"op\": \"multiply\",\n            \"addresses\": [\"act_alpha_2025:art.3\"],\n            \"left\": {\n              \"op\": \"add\",\n              \"addresses\": [\"act_alpha_2025:art.1\", \"act_alpha_2025:art.2\"],\n              \"args\": [\n                {\n                  \"op\": \"ref\",\n                  \"name\": \"base_adjusted\",\n                  \"addresses\": [\"act_alpha_2025:art.1\"]\n                },\n                {\n                  \"op\": \"ref\",\n                  \"name\": \"license_addon\",\n                  \"addresses\": [\"act_alpha_2025:art.2\"]\n                }\n              ]\n            },\n            \"right\": {\n              \"op\": \"ref\",\n              \"name\": \"risk_factor\",\n              \"addresses\": [\"act_alpha_2025:art.3\"]\n            }\n          },\n          {\n            \"op\": \"ref\",\n            \"name\": \"surcharge_amount\",\n            \"addresses\": [\"act_alpha_2025:art.4\"]\n          }\n        ]\n      }\n    }\n  ],\n  \"regime\": {\n    \"op\": \"if\",\n    \"addresses\": [\"act_beta_2026:art.1\"],\n    \"cond\": {\n      \"op\": \"in_effect\",\n      \"target\": \"act_beta_2026\",\n      \"addresses\": [\"act_beta_2026:art.1\"]\n    },\n    \"then\": {\n      \"op\": \"literal\",\n      \"value\": \"act_alpha_amended_by_beta\",\n      \"addresses\": [\"act_beta_2026:art.1\"]\n    },\n    \"else\": {\n      \"op\": \"literal\",\n      \"value\": \"act_alpha_original\",\n      \"addresses\": [\"act_alpha_2025:art.1\"]\n    }\n  },\n  \"outputs\": {\n    \"primary\": [\n      {\n        \"name\": \"required_bond_crd\",\n        \"type\": \"amount\",\n        \"unit\": \"CRD\",\n        \"expr\": {\n          \"op\": \"ref\",\n          \"name\": \"total_bond\",\n          \"addresses\": [\"act_alpha_2025:art.1\"]\n        }\n      }\n    ],\n    \"extra\": [\n      {\n        \"name\": \"surcharge_provision_in_effect\",\n        \"type\": \"bool\",\n        \"unmodeled_value\": false,\n        \"expr\": {\n          \"op\": \"ref\",\n          \"name\": \"surcharge_active\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        },\n        \"unresolved_expr\": {\n          \"op\": \"in_effect\",\n          \"target\": \"act_alpha_2025:art.4\",\n          \"addresses\": [\"act_alpha_2025:art.4\"]\n        }\n      }\n    ]\n  }\n}\n",
+      "versions": [
+        {
+          "content": "{\n  \"amending_act\": \"act_beta_2026\",\n  \"target_act\": \"act_alpha_2025\",\n  \"title\": \"Act Beta 2026\",\n  \"dates\": {\n    \"signed\": \"2026-05-15\",\n    \"published\": \"2026-05-20\",\n    \"in_force\": \"2026-06-01\",\n    \"effect_start\": \"2026-06-01\",\n    \"recorded\": \"2026-12-12\"\n  },\n  \"adds\": [\n    {\n      \"address_id\": \"act_alpha_2025:art.4\",\n      \"valid_from\": \"2026-06-01\",\n      \"effect_start\": \"2026-06-01\",\n      \"summary\": \"Adds temporary surcharge provision.\"\n    }\n  ],\n  \"changes\": [],\n  \"revokes\": []\n}\n",
+          "name": "act_beta_2026.json"
+        },
+        {
+          "content": "{\n  \"amending_act\": \"act_gamma_2027\",\n  \"target_act\": \"act_alpha_2025\",\n  \"title\": \"Act Gamma 2027\",\n  \"dates\": {\n    \"signed\": \"2026-12-15\",\n    \"published\": \"2026-12-20\",\n    \"in_force\": \"2027-01-01\",\n    \"effect_start\": \"2027-01-01\",\n    \"recorded\": \"2026-12-12\"\n  },\n  \"adds\": [],\n  \"changes\": [],\n  \"revokes\": [\n    {\n      \"address_id\": \"act_alpha_2025:art.4\",\n      \"revoked_from\": \"2027-01-01\",\n      \"source_provision\": \"act_gamma_2027:art.1\",\n      \"summary\": \"Revokes temporary surcharge.\"\n    }\n  ]\n}\n",
+          "name": "act_gamma_2027.json"
+        }
+      ]
+    },
+    "rp_ledger_entries": [
+      {
+        "record": {
+          "census_sources": [],
+          "created_at": "2026-01-01T00:00:00Z",
+          "issuers": [
+            {
+              "id": "UTOPIA-COUNCIL",
+              "instruments": [
+                "RULE"
+              ],
+              "keys": [
+                "3bda5c7f794ba307d6d33abe8825a9fb76ff63af2c551275980a19e9b768aaca"
+              ],
+              "name": "Utopia Council",
+              "rank": "1",
+              "threshold": "1"
+            }
+          ],
+          "network": "rp:utopia-council",
+          "profile": "en-core-v1",
+          "schema": "rp.genesis/1",
+          "sig_set": [
+            {
+              "alg": "ed25519",
+              "key_id": "ed25519:c5dc5603f7ffdb2d4dfb0eabd5528822843bd6bc9923094bc2a4247ba346c0fe",
+              "value": "adtCfKNhnrbqefo0vt78fUU6Qf8dmU1zt939/KqTTT5eCRn+LZT6agdF7ZsJQ6bsKaZo0R4Mcjq0X/w3LsFXAg=="
+            }
+          ]
+        },
+        "time": "2026-01-01T00:00:00Z"
+      },
+      {
+        "record": {
+          "base_floor": {
+            "min_confidence_q8": "180",
+            "tier_a_min_margin_q8": "160",
+            "tier_b_min_margin_q8": "96"
+          },
+          "classifier_id": "sha256:utopia-judge-q4",
+          "layer_id": "utopia-gate-v1",
+          "network": "rp:utopia-council",
+          "schema": "rp.interp-layer/1",
+          "sig": {
+            "alg": "ed25519",
+            "key_id": "ed25519:c5dc5603f7ffdb2d4dfb0eabd5528822843bd6bc9923094bc2a4247ba346c0fe",
+            "value": "Arhp2RGKXpi2MwSAx3vWhQ2+5o+nhK3irDCumEDsf+nkYWGnfTBvtQE3SqMG2Vdf0O5ocTalwjmaVjEwiwg0BQ=="
+          }
+        },
+        "time": "2026-01-02T00:00:00Z"
+      }
+    ],
+    "rp_network": "rp:utopia-council"
+  },
+  "model_proof_request": {
+    "keys_hex": [
+      "6a9fb8968d68884068edae8a650e3a939fc1d1e407c9daa0f1e2ebd7f7b19c90",
+      "cd1b0af3de0c7d0753af6c59bfe7cfd2af953706823d96886ddca35587b66003",
+      "4ab71b8c189aa37474bbed8e05c67c0e473f431fb2e7deec1588c342a11b921d"
+    ],
+    "manifest": {
+      "allowed_measurements": [
+        "asic:sha256:f81144d879873a2eb112bfd3c0307e8760bbad9383dd6cf5d0e56b73fe724650"
+      ],
+      "anchor_receipts": [
+        {
+          "anchored_root": "sha256:ed85de1721850d4130b76f9d8e1aa94928134f8f673b61b8f807491c02529b61",
+          "chain_id": "ledger:mainnet",
+          "confirmed_at": "2026-06-01T12:00:00Z",
+          "inclusion_proof": [],
+          "leaf_index": 0,
+          "tree_size": 1,
+          "tx_or_block_ref": "tx:0x99a1utopia01"
+        }
+      ],
+      "architecture_id": "jev-transformer-7b-det",
+      "chunk_size_bytes": 67108864,
+      "deterministic_seed": 42,
+      "manifest_id": "sha256:9c2b0517965d905c42bc462340eb5f69562f179ad1148a4b79a7b79ba2db23b8",
+      "model_family": "family-alpha",
+      "model_id": "utopia-judge-q4",
+      "quantization": "jev-q4",
+      "schema": "osg.model-manifest/1",
+      "shard_digests": [
+        "sha256:5b004d35b091253222b43e2ea9788aa6c0139b292ee08aa942b5862a280dbaa2",
+        "sha256:978907ac1a145cb21739f15a94292cacc4c11c2243b7623911b3ff8355dead4c"
+      ],
+      "sig_set": [
+        {
+          "alg": "ed25519",
+          "key_id": "ed25519:53dbbddd7cabcbb6eccb90549ff674f72a82a93526dcb1bc578ab34837a49d9f",
+          "value": "2hSVQ7udFz9koLtsb8hgmGGIGLO3lyZkWT9aEeoK25RczHNCLoOOHOWsW3xHMHXLg+80g/kankNTSBeBmE40Bw=="
+        }
+      ],
+      "storage_locators": [
+        {
+          "locator": "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
+          "scheme": "ipfs"
+        },
+        {
+          "locator": "ar://utopia-judge-q4-v1",
+          "scheme": "arweave"
+        }
+      ],
+      "total_bytes": 134217728,
+      "weights_merkle_root": "sha256:83cf33ed2b299a470f6ea4678514461c410abfec8e14b5212fd9d3417d367b0c"
+    },
+    "policy": {
+      "accepted_chains": [
+        "ledger:mainnet"
+      ],
+      "allowed_bundle_digests": [],
+      "allowed_engine_digests": [],
+      "allowed_model_digests": [
+        "sha256:9c2b0517965d905c42bc462340eb5f69562f179ad1148a4b79a7b79ba2db23b8"
+      ],
+      "attestations": [
+        {
+          "max_age_seconds": 86400,
+          "measurements": [
+            "asic:sha256:f81144d879873a2eb112bfd3c0307e8760bbad9383dd6cf5d0e56b73fe724650"
+          ],
+          "trusted_roots_b64": [
+            "MIIBEzCBxqADAgECAgEBMAUGAytlcDAhMR8wHQYDVQQDDBZVdG9waWEgRm91bmRyeSBSb290IENBMB4XDTI1MDEwMTAwMDAwMFoXDTMwMDEwMTAwMDAwMFowITEfMB0GA1UEAwwWVXRvcGlhIEZvdW5kcnkgUm9vdCBDQTAqMAUGAytlcAMhAAVK9KLboyjNJBcf2uc7UAF6X+Tsf/ykGXbnseymyPwHoyMwITAOBgNVHQ8BAf8EBAMCAgQwDwYDVR0TAQH/BAUwAwEB/zAFBgMrZXADQQBdRlmWwqS1VKd9T76OD+1j288PZYPNVGX1tL5tosi7cduQushxtaFiFkGcBB+6DVXgdEaWr9BSFLhLD49PN2kC"
+          ],
+          "type": "hardwired-asic/1"
+        }
+      ],
+      "cosigners": {
+        "keys": [
+          "4ab71b8c189aa37474bbed8e05c67c0e473f431fb2e7deec1588c342a11b921d"
+        ],
+        "threshold": 1
+      },
+      "log_threshold": 2,
+      "logs": [
+        {
+          "id": "utopia.doverlabs.xyz/tlog",
+          "log_key": "utopia.doverlabs.xyz/tlog+6b066ae1+AV/x1yE48lW1NB0tWbnuZQMe25CP927NJJyzdbaIyBzs",
+          "type": "envelope-log",
+          "witness_threshold": 2,
+          "witnesses": [
+            "utopia-witness-a+e96e8e89+BMo7mDKqvokXdjM2GRKqo/mYSuLInTzsdSv4pDqg8qrb",
+            "utopia-witness-b+b7dc0a65+BLSpvsZu2BMUBDoFz4F6OUeq2eEsQhl562cbOjQXpwFp"
+          ]
+        }
+      ],
+      "min_level": 2,
+      "policy_id": "utopia-model-l4",
+      "require": [
+        "signed",
+        "anchored",
+        "attested",
+        "cosigned"
+      ],
+      "require_cem_hardware_attested": true,
+      "schema": "osg.assurance-policy/1"
+    },
+    "proof": {
+      "cem_unit": {
+        "delivery_set": [
+          "gpu-count",
+          "gpu-model",
+          "sm-clock-busy"
+        ],
+        "finality_epoch": 1780394390,
+        "gpus_per_node": 8,
+        "matched_gpu_seconds": 480,
+        "nodes": 1,
+        "profile_id": "h100-sxm-8x-dedicated",
+        "source_classes": [
+          "hardware-attested"
+        ],
+        "status": "matched",
+        "window_seconds": 60
+      },
+      "evaluated_at": "2026-06-02T10:00:00Z",
+      "execution_class": "E3",
+      "input_digest": "sha256:02f537bbea3a4aa1d495e7b3c3578b7a078cdd8eb816e7ab58eb2c36a9fd8b91",
+      "model_manifest_id": "sha256:9c2b0517965d905c42bc462340eb5f69562f179ad1148a4b79a7b79ba2db23b8",
+      "notarization": {
+        "anchors": [
+          {
+            "checkpoint": "utopia.doverlabs.xyz/tlog\n1\nRSdZHELWbOA2sXP8lvCMGQmnYgT1sgfJV4gH0pgLDjQ=\n\n— utopia.doverlabs.xyz/tlog awZq4eTSOAYc3So1ZtbqcmCKycwlJVb07Bw1tVP3nBkgh1+uCaYZXSQhokbXS3CAFpfTUghjoBFz8qPRmstwnhJZSQ0=\n— utopia-witness-a 6W6OiQAAAABqHqmgdzlDs9OmahndVCHMDnayI0aOfa1a+i9O0RhX7o9Dxc7F75AIiayqqpJ+blg44cil7GNL7kPjbbtWTLOQ1pnGCw==\n— utopia-witness-b t9wKZQAAAABqHqmieXlHxF3KPI5mzJJbSY7tnKbh5eSDYr2IlxNWJ6FQwsgy2IsQApjT1TIfpuqNApIiENw6qDdA0AaCyhVzO/u3Bg==\n",
+            "inclusion_proof": [],
+            "leaf_index": 0,
+            "log_id": "utopia.doverlabs.xyz/tlog",
+            "log_type": "envelope-log",
+            "tree_size": 1
+          }
+        ],
+        "attestations": [
+          {
+            "binding": "enclave-key",
+            "enclave_sig": "k6xgd/r8Hg5tTS5uol81a0Fgs7PuH3Dt9LVBCasnXNtJsAjBS7NxT+3yMP7QG+qrwsQFZz6yA2LymPu9LceSBw==",
+            "evidence": "MIICeTCCARMwgcagAwIBAgIBATAFBgMrZXAwITEfMB0GA1UEAwwWVXRvcGlhIEZvdW5kcnkgUm9vdCBDQTAeFw0yNTAxMDEwMDAwMDBaFw0zMDAxMDEwMDAwMDBaMCExHzAdBgNVBAMMFlV0b3BpYSBGb3VuZHJ5IFJvb3QgQ0EwKjAFBgMrZXADIQAFSvSi26MozSQXH9rnO1ABel/k7H/8pBl257Hspsj8B6MjMCEwDgYDVR0PAQH/BAQDAgIEMA8GA1UdEwEB/wQFMAMBAf8wBQYDK2VwA0EAXUZZlsKktVSnfU++jg/tY9vPD2WDzVRl9bS+baLIu3HbkLrIcbWhYhZBnAQfug1V4HRGlq/QUhS4Sw+PTzdpAjCCAV4wggEQoAMCAQICAQIwBQYDK2VwMCExHzAdBgNVBAMMFlV0b3BpYSBGb3VuZHJ5IFJvb3QgQ0EwHhcNMjUwMTAxMDAwMDAwWhcNMzAwMTAxMDAwMDAwWjAgMR4wHAYDVQQDDBVVdG9waWEgSmV2IFNpbGljb24gMDEwKjAFBgMrZXADIQDRKwe4rvi+QT1tnaHI/GGAYLrxUk2qucl8Z5B4xrWESKNuMGwwDgYDVR0PAQH/BAQDAgeAMCwGCCsGAQOBniUBBCD4EUTYeYc6LrESv9PAMH6HYLutk4PdbPXQ5Wtz/nJGUDAdBggrBgEDgZ4lAgQRVVRPUElBLVNJTElDT04tMDEwDQYIKwYBA4GeJQMEAQcwBQYDK2VwA0EABNAWg+tnU0/HH6niseioph/n5M3NUOvp0WrLE7n8Q3vV9QMw4LT+oHUKOAsVYLhWaPq5zo/SPN//Zw/7+wnOAg==",
+            "schema": "envelope.attestation/1",
+            "subject": "sha256:df8c76b57bfeeb134fb38016bbc49f4e639e0f3bce8bd097f224ef458a7dc177",
+            "type": "hardwired-asic/1"
+          }
+        ],
+        "chain_anchors": [
+          {
+            "anchored_root": "sha256:86119a8ff4a9d7f50c283c2ff015c20a72b1245df110983a2fc660e46747471b",
+            "chain_id": "ledger:mainnet",
+            "confirmed_at": "2026-06-02T10:00:00Z",
+            "inclusion_proof": [],
+            "leaf_index": 0,
+            "tree_size": 1,
+            "tx_or_block_ref": "tx:0x99a1utopia02"
+          }
+        ],
+        "cosignatures": [
+          {
+            "key_id": "ed25519:e6a0c779861243039d6546fb6da8fb7776e257c0c964e48630f2c1bc32599a4c",
+            "schema": "envelope.cosignature/1",
+            "subject": "sha256:df8c76b57bfeeb134fb38016bbc49f4e639e0f3bce8bd097f224ef458a7dc177",
+            "value": "71k91RDlfBu8oz3fbo5VQ5F8WSqzkTWcTQUg4cVHLXpTlH/oXJAVaYBNvHnlmQQby4zcy29mvFWPX6ccrPfTAQ=="
+          }
+        ],
+        "notarized_at": "2026-06-02T10:00:00Z",
+        "schema": "osg.notarization/1",
+        "signers": [
+          {
+            "alg": "ed25519",
+            "key_id": "ed25519:f0eff7935fec60898bedb54ae3fe92f4c25670b4ce81b4846355cc3166842c24",
+            "value": "F7j4P0Esh10l0ecDTVT9HLYWKgHsLnreCeq1yB/V/aKj5+ejSWZQ48Pb3YS1gOGZyWg2NG4kyTsQ+WS56guiBA=="
+          }
+        ],
+        "stack": {
+          "bundle_sha256": null,
+          "engine_wasm_sha256": null,
+          "input_refs": [],
+          "model_digest": "sha256:9c2b0517965d905c42bc462340eb5f69562f179ad1148a4b79a7b79ba2db23b8"
+        },
+        "subject_id": "sha256:df8c76b57bfeeb134fb38016bbc49f4e639e0f3bce8bd097f224ef458a7dc177",
+        "subject_kind": "inference_proof"
+      },
+      "output_digest": "sha256:da82452278d9866f1d99d2962ebbb9e959df6e07896999f6b2df931e1029779c",
+      "proof_id": "sha256:df8c76b57bfeeb134fb38016bbc49f4e639e0f3bce8bd097f224ef458a7dc177",
+      "schema": "osg.inference-proof/1",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "ed25519:f0eff7935fec60898bedb54ae3fe92f4c25670b4ce81b4846355cc3166842c24",
+        "value": "F7j4P0Esh10l0ecDTVT9HLYWKgHsLnreCeq1yB/V/aKj5+ejSWZQ48Pb3YS1gOGZyWg2NG4kyTsQ+WS56guiBA=="
+      },
+      "weights_merkle_root": "sha256:83cf33ed2b299a470f6ea4678514461c410abfec8e14b5212fd9d3417d367b0c"
+    }
+  },
+  "postnorm_request": {
+    "policy": {
+      "consecutive_epochs": 2,
+      "floor_interp_layer_id": "utopia-gate-v1",
+      "jurisdiction_id": "utopia",
+      "max_appeal_reversal_bp": 1500,
+      "max_court_deviation_bp": 1500,
+      "max_friction_bp": 2500,
+      "max_ghost_l0_bp": 500,
+      "max_open_fork_bp": 2000,
+      "max_panel_dispersion_bp": 2000,
+      "min_sample_size": 10,
+      "policy_id": "utopia-postnorm-v1",
+      "require_counterfactual_sim": true,
+      "rule_id": "utopia-municipal-grant-2026",
+      "schema": "osg.postnorm-policy/1",
+      "sunset_grace_seconds": 2592000
+    },
+    "snapshots": [
+      {
+        "appeal_reversed": true,
+        "challenge_upheld": true,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 1800,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": true,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2100,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2400,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2700,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3000,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3300,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": false,
+        "panel_dispersed": false,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3600,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": false,
+        "panel_dispersed": false,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3900,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": false,
+        "panel_dispersed": false,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 4200,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-03-31T23:59:59Z",
+        "epoch_id": "2026-Q1",
+        "epoch_start": "2026-01-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": false,
+        "panel_dispersed": false,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 4500,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": true,
+        "challenge_upheld": true,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 1800,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": true,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2100,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2400,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2700,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3000,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3300,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3600,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3900,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": false,
+        "panel_dispersed": false,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 4200,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-06-30T23:59:59Z",
+        "epoch_id": "2026-Q2",
+        "epoch_start": "2026-04-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": false,
+        "panel_dispersed": false,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 4500,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": true,
+        "challenge_upheld": true,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 1800,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": true,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2100,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": true,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2400,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 2700,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3000,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": true,
+        "court_deviated": true,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3300,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3600,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 3900,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": true,
+        "panel_dispersed": true,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 4200,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      },
+      {
+        "appeal_reversed": false,
+        "challenge_upheld": false,
+        "challenged": false,
+        "court_deviated": false,
+        "epoch_end": "2026-09-30T23:59:59Z",
+        "epoch_id": "2026-Q3",
+        "epoch_start": "2026-07-01T00:00:00Z",
+        "fork_id": "utopia-fork-01",
+        "ghost_l0": false,
+        "jurisdiction_id": "utopia",
+        "open_fork": false,
+        "panel_dispersed": false,
+        "portal_conflict": false,
+        "provision_address": "utopia.code.sec4.p2",
+        "resolution_seconds": 4500,
+        "rule_id": "utopia-municipal-grant-2026",
+        "silence_fired": false
+      }
+    ]
+  },
+  "rift_request": {
+    "emitted_at": "2026-06-02T00:00:00Z",
+    "epoch_end": "2026-06-02T00:00:00Z",
+    "epoch_start": "2026-06-01T00:00:00Z",
+    "golden_cases": [
+      {
+        "baseline_outcome": "grant_approved",
+        "candidate_outcome": "grant_approved",
+        "case_id": "GOLD-01",
+        "floor_protected": true
+      },
+      {
+        "baseline_outcome": "grant_reduced",
+        "candidate_outcome": "grant_reduced",
+        "case_id": "GOLD-02",
+        "floor_protected": true
+      }
+    ],
+    "interp_diffs": [
+      {
+        "expires_at": "2026-06-10T00:00:00Z",
+        "layer_id": "utopia-gate-v1",
+        "network": "rp:utopia-gov",
+        "prev_diff_id": "sha256:6aa2635e767c40bbffa8ad54b392a232b47120fa875e134360cbcf6a1986b43c",
+        "rationale_digest": "sha256:tighten-for-audit",
+        "schema": "rp.interp-diff/1",
+        "seq": "1",
+        "sig": {
+          "alg": "ed25519",
+          "key_id": "ed25519:48803942cb2c1515289da49347d3456d0099abaddc5fe4297867b87452abdc0c",
+          "value": "m/y2z4CAejdJX7k3qTz6RQ8q9/uZFPrjboDWlLj6mzax3ONQX3JlntjGHu4gHBDBfEOnSxzFL6HoPr5x2Cl9Dg=="
+        },
+        "thresholds": {
+          "min_confidence_q8": "200",
+          "tier_a_min_margin_q8": "192",
+          "tier_b_min_margin_q8": "120"
+        }
+      }
+    ],
+    "interp_issuer_keys": [
+      "5fa3e76448b0e4e4d185cbf6a39772da076792e8adbc8b1476fa2c32d1047c98"
+    ],
+    "interp_layer": {
+      "base_floor": {
+        "min_confidence_q8": "180",
+        "tier_a_min_margin_q8": "160",
+        "tier_b_min_margin_q8": "96"
+      },
+      "classifier_id": "sha256:utopia-judge-q4",
+      "layer_id": "utopia-gate-v1",
+      "network": "rp:utopia-gov",
+      "schema": "rp.interp-layer/1",
+      "sig": {
+        "alg": "ed25519",
+        "key_id": "ed25519:65f72f74432d2447834e3b9bde2e1ecaaf6d7fb4c8e2b7b22beaccecc474e0d4",
+        "value": "jVymTmBkCL+smCnmZLGAXrnu7cjpbfiNc4YdHFYiSQK7dnmfTSMRC/iWnEhC6GA/HwcelQfV/7oBgBTHo829Bw=="
+      }
+    },
+    "interp_network": "rp:utopia-gov",
+    "interp_regulator_keys": [
+      "ff6a1f99464acc9438972ab90c2a05cbad779bd9c528e4bcc0a7f1e23c3f28a8"
+    ],
+    "jurisdiction_id": "utopia",
+    "rule_id": "utopia-municipal-grant-2026",
+    "samples": [
+      {
+        "authority_deviated": true,
+        "case_id": "UT-2026-001",
+        "ghost_l0": false,
+        "open_fork": true,
+        "open_fork_age_seconds": 172800,
+        "panel_dispersed": true,
+        "portal_conflict": false
+      },
+      {
+        "authority_deviated": false,
+        "case_id": "UT-2026-002",
+        "ghost_l0": false,
+        "open_fork": false,
+        "open_fork_age_seconds": 0,
+        "panel_dispersed": false,
+        "portal_conflict": false
+      }
+    ],
+    "thresholds": {
+      "max_authority_deviation_bp": 1500,
+      "max_ghost_rate_bp": 500,
+      "max_golden_flip_rate_bp": 500,
+      "max_open_fork_age_seconds": 86400,
+      "max_open_fork_persistence_bp": 1500,
+      "max_panel_dispersion_bp": 2000,
+      "max_portal_schism_bp": 500
+    }
+  }
+}

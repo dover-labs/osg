@@ -1,0 +1,645 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/rule.schema.json",
+  "title": "Declarative Rule",
+  "description": "Closed, country-agnostic declarative rule format (version 0.1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "id",
+    "description",
+    "subjects",
+    "inputs",
+    "forks",
+    "bindings",
+    "regime",
+    "outputs"
+  ],
+  "properties": {
+    "format_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subjects": {
+      "$ref": "#/$defs/subjects_spec"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input_spec"
+      }
+    },
+    "forks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fork_activation"
+      }
+    },
+    "unmodeled": {
+      "$ref": "#/$defs/unmodeled_spec"
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding_entry"
+      }
+    },
+    "regime": {
+      "$ref": "#/$defs/expr"
+    },
+    "unresolved_regime": {
+      "$ref": "#/$defs/expr"
+    },
+    "outputs": {
+      "$ref": "#/$defs/outputs_spec"
+    }
+  },
+  "$defs": {
+    "key_string": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "address_list": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "literal_value": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "enum": [0, 1]
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/key_string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/key_string"
+          }
+        }
+      ]
+    },
+    "subjects_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_field", "allowed", "default", "inferred"],
+      "properties": {
+        "input_field": {
+          "$ref": "#/$defs/key_string"
+        },
+        "allowed": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/key_string"
+          }
+        },
+        "default": {
+          "$ref": "#/$defs/key_string"
+        },
+        "inferred": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["when_input_true", "subject", "assume_flag"],
+            "properties": {
+              "when_input_true": {
+                "$ref": "#/$defs/key_string"
+              },
+              "subject": {
+                "$ref": "#/$defs/key_string"
+              },
+              "assume_flag": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "sync_true_for_subject": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subject", "input_field"],
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/key_string"
+              },
+              "input_field": {
+                "$ref": "#/$defs/key_string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "input_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "default", "addresses"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/key_string"
+        },
+        "type": {
+          "enum": ["string", "bool", "date", "string_list", "int"]
+        },
+        "nullable": {
+          "type": "boolean"
+        },
+        "allowed": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/key_string"
+          }
+        },
+        "default": {
+          "$ref": "#/$defs/literal_value"
+        },
+        "addresses": {
+          "$ref": "#/$defs/address_list"
+        }
+      }
+    },
+    "fork_activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fork_id", "when"],
+      "properties": {
+        "fork_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "when": {
+          "$ref": "#/$defs/expr"
+        }
+      }
+    },
+    "unmodeled_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["when", "regime", "step", "addresses"],
+      "properties": {
+        "when": {
+          "$ref": "#/$defs/expr"
+        },
+        "regime": {
+          "$ref": "#/$defs/key_string"
+        },
+        "step": {
+          "type": "string",
+          "minLength": 1
+        },
+        "addresses": {
+          "$ref": "#/$defs/address_list"
+        }
+      }
+    },
+    "binding_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "expr"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/key_string"
+        },
+        "expr": {
+          "$ref": "#/$defs/expr"
+        }
+      }
+    },
+    "primary_output_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "expr"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/key_string"
+        },
+        "type": {
+          "enum": ["amount", "int", "bool", "string"]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expr": {
+          "$ref": "#/$defs/expr"
+        }
+      }
+    },
+    "extra_output_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "expr", "unmodeled_value"],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/key_string"
+        },
+        "type": {
+          "enum": ["amount", "int", "bool", "string"]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expr": {
+          "$ref": "#/$defs/expr"
+        },
+        "unresolved_expr": {
+          "$ref": "#/$defs/expr"
+        },
+        "unmodeled_value": {
+          "$ref": "#/$defs/literal_value"
+        }
+      }
+    },
+    "outputs_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary"],
+      "properties": {
+        "primary": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/primary_output_spec"
+          }
+        },
+        "extra": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extra_output_spec"
+          }
+        }
+      }
+    },
+    "rounding_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "address"],
+      "properties": {
+        "mode": {
+          "enum": ["half_up", "floor", "ceiling"]
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "schedule_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/expr"
+        },
+        "until": {
+          "$ref": "#/$defs/expr"
+        },
+        "value": {
+          "$ref": "#/$defs/expr"
+        },
+        "addresses": {
+          "$ref": "#/$defs/address_list"
+        }
+      }
+    },
+    "expr": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "value", "addresses"],
+          "properties": {
+            "op": { "const": "literal" },
+            "value": { "$ref": "#/$defs/literal_value" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "name", "addresses"],
+          "properties": {
+            "op": { "const": "input" },
+            "name": { "$ref": "#/$defs/key_string" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "name", "addresses"],
+          "properties": {
+            "op": { "const": "const" },
+            "name": { "type": "string", "minLength": 1 },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "name", "addresses"],
+          "properties": {
+            "op": { "const": "ref" },
+            "name": { "$ref": "#/$defs/key_string" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "addresses"],
+          "properties": {
+            "op": { "const": "eval_date" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "target", "addresses"],
+          "properties": {
+            "op": { "const": "effect_start" },
+            "target": { "type": "string", "minLength": 1 },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "target", "addresses"],
+          "properties": {
+            "op": { "const": "in_effect" },
+            "target": { "type": "string", "minLength": 1 },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "args", "addresses"],
+          "properties": {
+            "op": { "const": "add" },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "$ref": "#/$defs/expr" }
+            },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "right", "addresses"],
+          "properties": {
+            "op": { "const": "subtract" },
+            "left": { "$ref": "#/$defs/expr" },
+            "right": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "left", "right", "addresses"],
+          "properties": {
+            "op": { "const": "multiply" },
+            "left": { "$ref": "#/$defs/expr" },
+            "right": { "$ref": "#/$defs/expr" },
+            "rounding": { "$ref": "#/$defs/rounding_spec" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "args", "addresses"],
+          "properties": {
+            "op": { "const": "min" },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "$ref": "#/$defs/expr" }
+            },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "args", "addresses"],
+          "properties": {
+            "op": { "const": "max" },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "$ref": "#/$defs/expr" }
+            },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "cmp", "left", "right", "addresses"],
+          "properties": {
+            "op": { "const": "compare" },
+            "cmp": { "enum": ["eq", "ne", "lt", "le", "gt", "ge"] },
+            "left": { "$ref": "#/$defs/expr" },
+            "right": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "args", "addresses"],
+          "properties": {
+            "op": { "const": "and" },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "$ref": "#/$defs/expr" }
+            },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "args", "addresses"],
+          "properties": {
+            "op": { "const": "or" },
+            "args": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "$ref": "#/$defs/expr" }
+            },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "arg", "addresses"],
+          "properties": {
+            "op": { "const": "not" },
+            "arg": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "arg", "addresses"],
+          "properties": {
+            "op": { "const": "is_null" },
+            "arg": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "collection", "item", "addresses"],
+          "properties": {
+            "op": { "const": "contains" },
+            "collection": { "$ref": "#/$defs/expr" },
+            "item": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "collection", "items", "addresses"],
+          "properties": {
+            "op": { "const": "contains_any" },
+            "collection": { "$ref": "#/$defs/expr" },
+            "items": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "collection", "addresses"],
+          "properties": {
+            "op": { "const": "count" },
+            "collection": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "cond", "then", "else", "addresses"],
+          "properties": {
+            "op": { "const": "if" },
+            "cond": { "$ref": "#/$defs/expr" },
+            "then": { "$ref": "#/$defs/expr" },
+            "else": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "key", "table", "addresses"],
+          "properties": {
+            "op": { "const": "lookup" },
+            "key": { "$ref": "#/$defs/expr" },
+            "table": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": { "$ref": "#/$defs/expr" }
+            },
+            "default": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "date", "steps", "addresses"],
+          "properties": {
+            "op": { "const": "schedule" },
+            "date": { "$ref": "#/$defs/expr" },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/schedule_step" }
+            },
+            "default": { "$ref": "#/$defs/expr" },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["op", "fork_id", "branches", "addresses"],
+          "properties": {
+            "op": { "const": "fork" },
+            "fork_id": { "type": "string", "minLength": 1 },
+            "branches": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": { "$ref": "#/$defs/expr" }
+            },
+            "addresses": { "$ref": "#/$defs/address_list" },
+            "step": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    }
+  }
+}

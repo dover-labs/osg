@@ -1,0 +1,14 @@
+[package]
+name = "osg-governance"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OSG Governance Fabric: anti-drift/anti-rift monitors, post-normative law performance vectors, and counterfactual RuleDiff amendment simulator composing rp and osg-engine."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+osg-engine.workspace = true
+osg-assurance = { path = "../assurance" }
+envelope.workspace = true
+rp.workspace = true

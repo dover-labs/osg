@@ -1,0 +1,8 @@
+{"name": "legacy_start_date", "value": "2024-01-01", "unit": "date", "address": "act_alpha_2025:art.1", "description": "Entry into force of base Act Alpha."}
+{"name": "base_bond_crd", "value": "100000.00", "unit": "CRD", "address": "act_alpha_2025:art.1", "description": "Base statutory bond in Utopia Credits."}
+{"name": "extra_license_crd", "value": "25000.00", "unit": "CRD", "address": "act_alpha_2025:art.2", "description": "Incremental bond per active license tag."}
+{"name": "surcharge_crd", "value": "10000.00", "unit": "CRD", "address": "act_alpha_2025:art.4", "description": "Temporary statutory surcharge."}
+{"name": "tier_discount_ratio", "value": "0.50", "unit": "ratio", "address": "act_alpha_2025:art.3", "description": "50% reduced rate for qualifying branch."}
+{"name": "high_risk_multiplier", "value": "1.50", "unit": "ratio", "address": "act_alpha_2025:art.3", "description": "150% multiplier for high risk band."}
+{"name": "standard_risk_multiplier", "value": "1.00", "unit": "ratio", "address": "act_alpha_2025:art.3", "description": "100% multiplier for normal risk band."}
+{"name": "foreign_bond_gld", "value": "1000.00", "unit": "GLD", "address": "act_alpha_2025:art.1", "description": "Foreign unit constant for unit-mismatch testing."}

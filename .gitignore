@@ -1,0 +1,13 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Rust build artifacts (Cargo.lock is tracked)
+engine/target/
+engine-wasm/target/
+
+# Browser build artifacts and local test-only Node packages
+web/dist/
+web/node_modules/

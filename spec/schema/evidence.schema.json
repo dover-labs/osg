@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/evidence.schema.json",
+  "title": "Evidence",
+  "description": "A source record bearing on an interpretive fork, with scope, staleness, mode, and verbatim quote.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "date",
+    "kind",
+    "mode",
+    "publisher",
+    "publisher_type",
+    "quote",
+    "reads",
+    "stale",
+    "supports",
+    "url",
+    "in_scope_subjects",
+    "out_of_scope_subjects"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["norm", "vote", "presentation", "FAQ", "tool", "guidance", "decision", "commentary"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["states", "implies"]
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publisher_type": {
+      "type": "string",
+      "enum": ["authority", "court", "law firm", "press", "vendor", "other"]
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reads": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stale": {
+      "type": "boolean"
+    },
+    "supports": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fork_id", "branch"],
+      "properties": {
+        "fork_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "in_scope_subjects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "out_of_scope_subjects": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scope_note": {
+      "type": ["string", "null"]
+    }
+  }
+}

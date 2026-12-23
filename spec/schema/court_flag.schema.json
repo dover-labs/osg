@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/court_flag.schema.json",
+  "title": "Court Flag",
+  "description": "A judicial challenge recorded beside a fork or provision without changing support level.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["object", "effect", "scope", "interval", "case", "source"],
+  "properties": {
+    "object": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effect": {
+      "type": "string",
+      "enum": ["pending", "suspension", "upheld", "struck_down", "modified"]
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "end": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "case": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "fork_id": {
+      "type": ["string", "null"]
+    }
+  }
+}

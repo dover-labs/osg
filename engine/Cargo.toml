@@ -1,0 +1,18 @@
+[package]
+name = "osg-engine"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Country-agnostic declarative rule engine with exact integer and rational arithmetic."
+
+[lib]
+name = "osg_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "osg-engine"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"

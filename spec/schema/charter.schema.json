@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/charter.schema.json",
+  "title": "OSG Decision Charter",
+  "description": "Module 02 charter binding a Module 01 rule bundle, Module 03 required portals, Module 04 assurance policy, automatic-judgment gate, and multi-level court hierarchy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "charter_id",
+    "jurisdiction_id",
+    "rule_id",
+    "bundle_sha256",
+    "engine_wasm_sha256",
+    "required_portals",
+    "assurance_policy_digest",
+    "outcomes",
+    "auto_judgment",
+    "levels"
+  ],
+  "properties": {
+    "schema": { "const": "osg.charter/1" },
+    "charter_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+    "jurisdiction_id": { "type": "string", "minLength": 1 },
+    "rule_id": { "type": "string", "minLength": 1 },
+    "bundle_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "engine_wasm_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "required_portals": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$" }
+    },
+    "assurance_policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "outcomes": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["categorical"],
+          "properties": {
+            "categorical": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$" }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["numeric_unit"],
+          "properties": {
+            "numeric_unit": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "auto_judgment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "execution_class",
+        "min_support_level",
+        "block_on_contested",
+        "block_on_court_flag",
+        "dispute_window_seconds",
+        "escalation_level"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "execution_class": { "type": "string", "enum": ["E0", "E1", "E2", "E3", "E4"] },
+        "min_support_level": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "block_on_contested": { "type": "boolean" },
+        "block_on_court_flag": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["pending", "suspension", "upheld", "struck_down", "modified"]
+          }
+        },
+        "dispute_window_seconds": { "type": "integer", "minimum": 0 },
+        "escalation_level": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "level",
+          "authority_id",
+          "role",
+          "decide_within_seconds",
+          "on_silence",
+          "can_emit_court_flag",
+          "can_close_fork"
+        ],
+        "properties": {
+          "level": { "type": "integer", "minimum": 1 },
+          "authority_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+          "role": { "type": "string", "enum": ["agency", "tribunal", "court", "supreme_court"] },
+          "decide_within_seconds": { "type": "integer", "minimum": 1 },
+          "on_silence": {
+            "oneOf": [
+              { "type": "string", "enum": ["escalate", "upheld"] },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["outcome"],
+                "properties": { "outcome": { "type": "string", "minLength": 1 } }
+              }
+            ]
+          },
+          "appeal_within_seconds": { "type": ["integer", "null"], "minimum": 1 },
+          "can_emit_court_flag": { "type": "boolean" },
+          "can_close_fork": { "type": "boolean" },
+          "judgment_panel": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": [
+              "models",
+              "panel_size",
+              "quorum",
+              "run_within_seconds",
+              "aggregation",
+              "require_run_attestation"
+            ],
+            "properties": {
+              "models": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "digest"],
+                  "properties": {
+                    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$" },
+                    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+                    "model_family": { "type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$" }
+                  }
+                }
+              },
+              "panel_size": { "type": "integer", "minimum": 1 },
+              "quorum": { "type": "integer", "minimum": 1 },
+              "run_within_seconds": { "type": "integer", "minimum": 1 },
+              "commit_reveal_required": { "type": "boolean" },
+              "commit_within_seconds": { "type": ["integer", "null"], "minimum": 1 },
+              "max_share_per_model_family_bp": { "type": ["integer", "null"], "minimum": 1, "maximum": 10000 },
+              "min_model_families": { "type": ["integer", "null"], "minimum": 1 },
+              "aggregation": { "type": "string", "enum": ["majority", "unanimous", "median"] },
+              "tolerance_bp": { "type": ["integer", "null"], "minimum": 0 },
+              "require_run_attestation": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "separation_policy": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "enforce_disjoint_roles",
+        "max_share_per_group_bp",
+        "min_groups",
+        "min_vendors",
+        "min_sites"
+      ],
+      "properties": {
+        "enforce_disjoint_roles": { "type": "boolean" },
+        "max_share_per_group_bp": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "min_groups": { "type": "integer", "minimum": 1 },
+        "min_vendors": { "type": "integer", "minimum": 1 },
+        "min_sites": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

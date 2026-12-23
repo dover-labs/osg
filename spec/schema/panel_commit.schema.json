@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/panel_commit.schema.json",
+  "title": "OSG Sealed Panel Commit",
+  "description": "Anti-corruption commit-reveal record submitted by a drawn operator before the panel reveal window opens.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "case_id",
+    "level",
+    "operator_id",
+    "commit_digest",
+    "sig"
+  ],
+  "properties": {
+    "schema": { "const": "osg.panel-commit/1" },
+    "case_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+    "level": { "type": "integer", "minimum": 1 },
+    "operator_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+    "commit_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "sig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "key_id", "value"],
+      "properties": {
+        "alg": { "const": "ed25519" },
+        "key_id": { "type": "string", "pattern": "^ed25519:[0-9a-f]{64}$" },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/rift_alert.schema.json",
+  "title": "OSG Anti-Drift and Anti-Rift Alert",
+  "description": "Deterministic integer basis-point alert reporting RuleDiff floor status, golden benchmark drift checks, and live interpretive or portal schisms.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "alert_id",
+    "jurisdiction_id",
+    "rule_id",
+    "epoch_start",
+    "epoch_end",
+    "indicators",
+    "breached_thresholds",
+    "floor_preserved",
+    "drift_blocked",
+    "recommended_action",
+    "emitted_at"
+  ],
+  "properties": {
+    "schema": { "const": "osg.rift-alert/1" },
+    "alert_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "jurisdiction_id": { "type": "string", "minLength": 1 },
+    "rule_id": { "type": "string", "minLength": 1 },
+    "epoch_start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "epoch_end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "indicators": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "open_fork_persistence_bp",
+        "max_open_fork_age_seconds",
+        "panel_dispersion_bp",
+        "authority_deviation_bp",
+        "portal_schism_bp",
+        "ghost_rate_bp",
+        "golden_flip_rate_bp"
+      ],
+      "properties": {
+        "open_fork_persistence_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "max_open_fork_age_seconds": { "type": "integer", "minimum": 0 },
+        "panel_dispersion_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "authority_deviation_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "portal_schism_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "ghost_rate_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "golden_flip_rate_bp": { "type": "integer", "minimum": 0, "maximum": 10000 }
+      }
+    },
+    "breached_thresholds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "floor_preserved": { "type": "boolean" },
+    "drift_blocked": { "type": "boolean" },
+    "recommended_action": {
+      "type": "string",
+      "enum": ["none", "reconcile_via_rito", "rulediff_amendment", "block_promotion"]
+    },
+    "emitted_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+  }
+}

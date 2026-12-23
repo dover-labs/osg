@@ -1,0 +1,33 @@
+{
+  "id": "utopia",
+  "parent": null,
+  "official_record": {
+    "name": "Utopia Official Gazette",
+    "abbreviation": "UOG",
+    "description": "Synthetic official record for engine generality testing.",
+    "url": "https://example.invalid/utopia-gazette"
+  },
+  "act_kinds": [
+    {
+      "id": "council_order",
+      "name": "Council Order",
+      "rank": 1,
+      "closes_fork": true,
+      "description": "Primary binding order issued by the Utopia Regulatory Council."
+    }
+  ],
+  "authorities": [
+    {
+      "id": "council_utopia",
+      "name": "Utopia Regulatory Council",
+      "act_kinds": ["Council Order"],
+      "can_close_acts": ["act_alpha_2025", "act_beta_2026"]
+    }
+  ],
+  "tie_rules": [
+    {
+      "id": "same_publisher_later_prevails",
+      "description": "Later publication from the same publisher prevails."
+    }
+  ]
+}

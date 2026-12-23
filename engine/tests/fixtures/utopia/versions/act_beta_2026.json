@@ -1,0 +1,22 @@
+{
+  "amending_act": "act_beta_2026",
+  "target_act": "act_alpha_2025",
+  "title": "Act Beta 2026",
+  "dates": {
+    "signed": "2026-05-15",
+    "published": "2026-05-20",
+    "in_force": "2026-06-01",
+    "effect_start": "2026-06-01",
+    "recorded": "2026-12-12"
+  },
+  "adds": [
+    {
+      "address_id": "act_alpha_2025:art.4",
+      "valid_from": "2026-06-01",
+      "effect_start": "2026-06-01",
+      "summary": "Adds temporary surcharge provision."
+    }
+  ],
+  "changes": [],
+  "revokes": []
+}

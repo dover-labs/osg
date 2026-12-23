@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/portal.schema.json",
+  "title": "OSG Data Stream Portal",
+  "description": "Module 03 portal declaration binding authoritative publishers, allowed fact fields, staleness window, and required Module 04 assurance policy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "portal_id",
+    "jurisdiction_id",
+    "stream_kind",
+    "publishers",
+    "fact_keys",
+    "max_staleness_seconds",
+    "policy_digest"
+  ],
+  "properties": {
+    "schema": { "const": "osg.portal/1" },
+    "portal_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$" },
+    "jurisdiction_id": { "type": "string", "minLength": 1 },
+    "stream_kind": {
+      "type": "string",
+      "enum": ["official_gazette", "registry", "court_docket", "regulator_feed", "telemetry"]
+    },
+    "publishers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "keys", "threshold"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          },
+          "threshold": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "fact_keys": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" }
+    },
+    "max_staleness_seconds": { "type": "integer", "minimum": 1 },
+    "policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

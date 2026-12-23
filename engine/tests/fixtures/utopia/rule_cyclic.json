@@ -1,0 +1,59 @@
+{
+  "format_version": "0.1",
+  "id": "utopia_cyclic_invalid",
+  "description": "Invalid fixture where bindings form a cycle (binding_a <-> binding_b).",
+  "subjects": {
+    "input_field": "entity_class",
+    "allowed": ["standard", "exempt"],
+    "default": "standard",
+    "inferred": []
+  },
+  "inputs": [
+    {
+      "name": "entity_class",
+      "type": "string",
+      "nullable": true,
+      "allowed": ["standard", "exempt"],
+      "default": null,
+      "addresses": ["act_alpha_2025:art.1"]
+    }
+  ],
+  "forks": [],
+  "bindings": [
+    {
+      "name": "binding_a",
+      "expr": {
+        "op": "ref",
+        "name": "binding_b",
+        "addresses": ["act_alpha_2025:art.1"]
+      }
+    },
+    {
+      "name": "binding_b",
+      "expr": {
+        "op": "ref",
+        "name": "binding_a",
+        "addresses": ["act_alpha_2025:art.1"]
+      }
+    }
+  ],
+  "regime": {
+    "op": "literal",
+    "value": "act_alpha_original",
+    "addresses": ["act_alpha_2025:art.1"]
+  },
+  "outputs": {
+    "primary": [
+      {
+        "name": "required_bond_crd",
+        "type": "amount",
+        "unit": "CRD",
+        "expr": {
+          "op": "ref",
+          "name": "binding_a",
+          "addresses": ["act_alpha_2025:art.1"]
+        }
+      }
+    ]
+  }
+}

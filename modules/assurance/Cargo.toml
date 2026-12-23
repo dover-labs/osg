@@ -1,0 +1,13 @@
+[package]
+name = "osg-assurance"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OSG Module 04: thin assurance, AI weight manifest, and tech notarization adapter composing envelope, envelope-jev, and cem-core."
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+envelope.workspace = true
+envelope-jev.workspace = true
+cem-core.workspace = true

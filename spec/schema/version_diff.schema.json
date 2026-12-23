@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/version_diff.schema.json",
+  "title": "Version Diff",
+  "description": "A normative act diff recording additions, changes, revocations, and five lifecycle dates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "amending_act",
+    "target_act",
+    "title",
+    "dates",
+    "adds",
+    "changes",
+    "revokes"
+  ],
+  "properties": {
+    "amending_act": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_act": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signed", "published", "in_force", "effect_start", "recorded"],
+      "properties": {
+        "signed": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "published": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "in_force": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "effect_start": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "recorded": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "date_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "adds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diff_entry"
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diff_entry"
+      }
+    },
+    "revokes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/revoke_entry"
+      }
+    },
+    "note": {
+      "type": ["string", "null"]
+    }
+  },
+  "$defs": {
+    "diff_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address_id", "valid_from"],
+      "properties": {
+        "address_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "valid_from": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "effect_start": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "replaces_address_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_provision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "revoke_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address_id", "revoked_from"],
+      "properties": {
+        "address_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revoked_from": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "effect_start": {
+          "type": ["string", "null"],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "partial": {
+          "type": "boolean"
+        },
+        "source_provision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/law_vector.schema.json",
+  "title": "OSG Post-Normative Law Performance Vector",
+  "description": "Anonymized, deterministic integer outcome and friction vector aggregated per provision or fork and epoch to guide legislative reform.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "vector_id",
+    "jurisdiction_id",
+    "rule_id",
+    "provision_address",
+    "fork_id",
+    "epoch_id",
+    "epoch_start",
+    "epoch_end",
+    "sample_size",
+    "metrics",
+    "friction_bp",
+    "drift_l1_bp"
+  ],
+  "properties": {
+    "schema": { "const": "osg.law-vector/1" },
+    "vector_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "jurisdiction_id": { "type": "string", "minLength": 1 },
+    "rule_id": { "type": "string", "minLength": 1 },
+    "provision_address": { "type": "string", "minLength": 1 },
+    "fork_id": { "type": ["string", "null"], "minLength": 1 },
+    "epoch_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$" },
+    "epoch_start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "epoch_end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "sample_size": { "type": "integer", "minimum": 0 },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ghost_l0_bp",
+        "open_fork_bp",
+        "panel_dispersion_bp",
+        "challenge_rate_bp",
+        "challenge_upheld_bp",
+        "court_deviation_bp",
+        "appeal_reversal_bp",
+        "portal_conflict_bp",
+        "silence_rate_bp",
+        "median_resolution_seconds"
+      ],
+      "properties": {
+        "ghost_l0_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "open_fork_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "panel_dispersion_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "challenge_rate_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "challenge_upheld_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "court_deviation_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "appeal_reversal_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "portal_conflict_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "silence_rate_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "median_resolution_seconds": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "friction_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "drift_l1_bp": { "type": ["integer", "null"], "minimum": 0 }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/closure.schema.json",
+  "title": "Closure",
+  "description": "A recorded diff by an empowered authority that closes an interpretive fork.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operation", "act", "author", "scope", "valid_from", "source"],
+  "properties": {
+    "operation": {
+      "type": "string",
+      "enum": ["prune", "resolve"]
+    },
+    "act": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["everyone", "one party", "one_party"]
+    },
+    "valid_from": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "effect_start": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_branch": {
+      "type": ["string", "null"]
+    }
+  }
+}

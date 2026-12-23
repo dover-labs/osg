@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/postnorm_policy.schema.json",
+  "title": "OSG Post-Normative Review and Sunset Policy",
+  "description": "Declarative empirical governance rules attached to provisions to trigger mandatory legislative review, fork clarification, or sunset drafting when stored law vectors cross thresholds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "policy_id",
+    "jurisdiction_id",
+    "rule_id",
+    "min_sample_size",
+    "consecutive_epochs",
+    "max_ghost_l0_bp",
+    "max_open_fork_bp",
+    "max_panel_dispersion_bp",
+    "max_court_deviation_bp",
+    "max_appeal_reversal_bp",
+    "max_friction_bp",
+    "sunset_grace_seconds",
+    "require_counterfactual_sim"
+  ],
+  "properties": {
+    "schema": { "const": "osg.postnorm-policy/1" },
+    "policy_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]{0,63}$" },
+    "jurisdiction_id": { "type": "string", "minLength": 1 },
+    "rule_id": { "type": "string", "minLength": 1 },
+    "min_sample_size": { "type": "integer", "minimum": 1 },
+    "consecutive_epochs": { "type": "integer", "minimum": 1 },
+    "max_ghost_l0_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "max_open_fork_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "max_panel_dispersion_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "max_court_deviation_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "max_appeal_reversal_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "max_friction_bp": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "sunset_grace_seconds": { "type": "integer", "minimum": 1 },
+    "require_counterfactual_sim": { "type": "boolean" },
+    "floor_interp_layer_id": { "type": ["string", "null"], "minLength": 1 }
+  }
+}

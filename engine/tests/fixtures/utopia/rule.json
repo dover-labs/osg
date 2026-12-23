@@ -1,0 +1,268 @@
+{
+  "format_version": "0.1",
+  "id": "utopia_licensing_bond",
+  "description": "Synthetic jurisdiction bond rule testing subjects, fork closure, lookup, and revocation.",
+  "subjects": {
+    "input_field": "entity_class",
+    "allowed": ["standard", "exempt"],
+    "default": "standard",
+    "inferred": []
+  },
+  "inputs": [
+    {
+      "name": "entity_class",
+      "type": "string",
+      "nullable": true,
+      "allowed": ["standard", "exempt"],
+      "default": null,
+      "addresses": ["act_alpha_2025:art.1"]
+    },
+    {
+      "name": "license_tags",
+      "type": "string_list",
+      "allowed": ["custody", "clearing", "settlement"],
+      "default": [],
+      "addresses": ["act_alpha_2025:art.2"]
+    },
+    {
+      "name": "risk_band",
+      "type": "string",
+      "allowed": ["normal", "high"],
+      "default": "normal",
+      "addresses": ["act_alpha_2025:art.3"]
+    }
+  ],
+  "unmodeled": {
+    "when": {
+      "op": "compare",
+      "cmp": "lt",
+      "addresses": ["act_alpha_2025:art.1"],
+      "left": {
+        "op": "eval_date",
+        "addresses": ["act_alpha_2025:art.1"]
+      },
+      "right": {
+        "op": "const",
+        "name": "legacy_start_date",
+        "addresses": ["act_alpha_2025:art.1"]
+      }
+    },
+    "regime": "pre_act_alpha",
+    "step": "pre_act_alpha_unmodeled",
+    "addresses": ["act_alpha_2025:art.1"]
+  },
+  "forks": [
+    {
+      "fork_id": "U01_bond_multiplier",
+      "when": {
+        "op": "compare",
+        "cmp": "ge",
+        "addresses": ["act_alpha_2025:art.1"],
+        "left": {
+          "op": "eval_date",
+          "addresses": ["act_alpha_2025:art.1"]
+        },
+        "right": {
+          "op": "const",
+          "name": "legacy_start_date",
+          "addresses": ["act_alpha_2025:art.1"]
+        }
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "name": "base_adjusted",
+      "expr": {
+        "op": "fork",
+        "fork_id": "U01_bond_multiplier",
+        "addresses": ["act_alpha_2025:art.1", "act_alpha_2025:art.3"],
+        "branches": {
+          "full_rate": {
+            "op": "const",
+            "name": "base_bond_crd",
+            "addresses": ["act_alpha_2025:art.1"]
+          },
+          "reduced_rate": {
+            "op": "multiply",
+            "addresses": ["act_alpha_2025:art.1", "act_alpha_2025:art.3"],
+            "left": {
+              "op": "const",
+              "name": "base_bond_crd",
+              "addresses": ["act_alpha_2025:art.1"]
+            },
+            "right": {
+              "op": "const",
+              "name": "tier_discount_ratio",
+              "addresses": ["act_alpha_2025:art.3"]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "license_addon",
+      "expr": {
+        "op": "multiply",
+        "addresses": ["act_alpha_2025:art.2"],
+        "left": {
+          "op": "const",
+          "name": "extra_license_crd",
+          "addresses": ["act_alpha_2025:art.2"]
+        },
+        "right": {
+          "op": "count",
+          "addresses": ["act_alpha_2025:art.2"],
+          "collection": {
+            "op": "input",
+            "name": "license_tags",
+            "addresses": ["act_alpha_2025:art.2"]
+          }
+        }
+      }
+    },
+    {
+      "name": "risk_factor",
+      "expr": {
+        "op": "lookup",
+        "addresses": ["act_alpha_2025:art.3"],
+        "key": {
+          "op": "input",
+          "name": "risk_band",
+          "addresses": ["act_alpha_2025:art.3"]
+        },
+        "table": {
+          "normal": {
+            "op": "const",
+            "name": "standard_risk_multiplier",
+            "addresses": ["act_alpha_2025:art.3"]
+          },
+          "high": {
+            "op": "const",
+            "name": "high_risk_multiplier",
+            "addresses": ["act_alpha_2025:art.3"]
+          }
+        }
+      }
+    },
+    {
+      "name": "surcharge_active",
+      "expr": {
+        "op": "in_effect",
+        "target": "act_alpha_2025:art.4",
+        "addresses": ["act_alpha_2025:art.4"]
+      }
+    },
+    {
+      "name": "surcharge_amount",
+      "expr": {
+        "op": "if",
+        "addresses": ["act_alpha_2025:art.4"],
+        "cond": {
+          "op": "ref",
+          "name": "surcharge_active",
+          "addresses": ["act_alpha_2025:art.4"]
+        },
+        "then": {
+          "op": "const",
+          "name": "surcharge_crd",
+          "addresses": ["act_alpha_2025:art.4"]
+        },
+        "else": {
+          "op": "literal",
+          "value": 0,
+          "addresses": ["act_alpha_2025:art.4"]
+        }
+      }
+    },
+    {
+      "name": "total_bond",
+      "expr": {
+        "op": "add",
+        "addresses": ["act_alpha_2025:art.1", "act_alpha_2025:art.2", "act_alpha_2025:art.3"],
+        "args": [
+          {
+            "op": "multiply",
+            "addresses": ["act_alpha_2025:art.3"],
+            "left": {
+              "op": "add",
+              "addresses": ["act_alpha_2025:art.1", "act_alpha_2025:art.2"],
+              "args": [
+                {
+                  "op": "ref",
+                  "name": "base_adjusted",
+                  "addresses": ["act_alpha_2025:art.1"]
+                },
+                {
+                  "op": "ref",
+                  "name": "license_addon",
+                  "addresses": ["act_alpha_2025:art.2"]
+                }
+              ]
+            },
+            "right": {
+              "op": "ref",
+              "name": "risk_factor",
+              "addresses": ["act_alpha_2025:art.3"]
+            }
+          },
+          {
+            "op": "ref",
+            "name": "surcharge_amount",
+            "addresses": ["act_alpha_2025:art.4"]
+          }
+        ]
+      }
+    }
+  ],
+  "regime": {
+    "op": "if",
+    "addresses": ["act_beta_2026:art.1"],
+    "cond": {
+      "op": "in_effect",
+      "target": "act_beta_2026",
+      "addresses": ["act_beta_2026:art.1"]
+    },
+    "then": {
+      "op": "literal",
+      "value": "act_alpha_amended_by_beta",
+      "addresses": ["act_beta_2026:art.1"]
+    },
+    "else": {
+      "op": "literal",
+      "value": "act_alpha_original",
+      "addresses": ["act_alpha_2025:art.1"]
+    }
+  },
+  "outputs": {
+    "primary": [
+      {
+        "name": "required_bond_crd",
+        "type": "amount",
+        "unit": "CRD",
+        "expr": {
+          "op": "ref",
+          "name": "total_bond",
+          "addresses": ["act_alpha_2025:art.1"]
+        }
+      }
+    ],
+    "extra": [
+      {
+        "name": "surcharge_provision_in_effect",
+        "type": "bool",
+        "unmodeled_value": false,
+        "expr": {
+          "op": "ref",
+          "name": "surcharge_active",
+          "addresses": ["act_alpha_2025:art.4"]
+        },
+        "unresolved_expr": {
+          "op": "in_effect",
+          "target": "act_alpha_2025:art.4",
+          "addresses": ["act_alpha_2025:art.4"]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/provision.schema.json",
+  "title": "Provision",
+  "description": "A versioned unit of normative legal text addressed by its structural location.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["address_id", "address", "text", "version", "valid_from", "valid_to"],
+  "properties": {
+    "address_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "address": {
+      "type": "object",
+      "required": ["act"],
+      "properties": {
+        "act": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": {
+        "type": ["string", "null"]
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "valid_from": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "valid_to": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "effect_start": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "editorial_note": {
+      "type": ["string", "null"]
+    }
+  }
+}

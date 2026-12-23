@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/appeal.schema.json",
+  "title": "OSG Appeal",
+  "description": "Module 02 appeal filed by the active party key within the charter appeal window.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "case_id", "from_level", "grounds", "sig"],
+  "properties": {
+    "schema": { "const": "osg.appeal/1" },
+    "case_id": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9-]{0,63}$" },
+    "from_level": { "type": "integer", "minimum": 1 },
+    "grounds": { "type": "string", "minLength": 1 },
+    "sig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alg", "key_id", "value"],
+      "properties": {
+        "alg": { "const": "ed25519" },
+        "key_id": { "type": "string", "pattern": "^ed25519:[0-9a-f]{64}$" },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

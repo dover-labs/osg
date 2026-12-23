@@ -1,0 +1,539 @@
+{
+  "appeal.schema.json": {
+    "case_id": "CASE-ESC-002",
+    "from_level": 1,
+    "grounds": "Reduced rate applies.",
+    "schema": "osg.appeal/1",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "ed25519:8bd231ee6f4c1f4cc1f4fd8548ea290da00b25d3fa2f743d7d70719f6d79331f",
+      "value": "mXHkm0YCfhSrcfb9wkHfGIRkLy5gSubS39x9dbEHMmwizQgyW8aLRPRcpo5tm9CBW1jAhliVxI14guw5etcbAQ=="
+    }
+  },
+  "assurance_policy.schema.json": {
+    "accepted_chains": [],
+    "allowed_bundle_digests": [],
+    "allowed_engine_digests": [],
+    "allowed_model_digests": [],
+    "attestations": [
+      {
+        "max_age_seconds": 86400,
+        "measurements": [
+          "asic:sha256:7f07afd7bf390af97c0c9b0e6b240c12556cdcce0d178c0743a530e6e190fb59"
+        ],
+        "trusted_roots_b64": [
+          "MIIBIzCB1qADAgECAgEBMAUGAytlcDApMScwJQYDVQQDDB5VdG9waWEgU2lsaWNvbiBGb3VuZHJ5IFJvb3QgQ0EwHhcNMjUwMTAxMDAwMDAwWhcNMzAwMTAxMDAwMDAwWjApMScwJQYDVQQDDB5VdG9waWEgU2lsaWNvbiBGb3VuZHJ5IFJvb3QgQ0EwKjAFBgMrZXADIQDwxTmImT//IPdcbJ3ZGWfx8R29SGLVGaQldIEkCkcDOaMjMCEwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8BAf8EBAMCAgQwBQYDK2VwA0EAUht0Lj62a86bG6AiuPnRH3WpY+ca5QqHnTFcFynpmtkjdZ5dHsH35n17FkPr6KjNoZ6fiJTvOjn0Q2jfqLbFBg=="
+        ],
+        "type": "hardwired-asic/1"
+      }
+    ],
+    "cosigners": {
+      "keys": [
+        "2c0ff40a1391f3c2cca5d0be9bf6e6fb9c6ab51c6591da476f2e810c869d5945"
+      ],
+      "threshold": 1
+    },
+    "log_threshold": 1,
+    "logs": [
+      {
+        "id": "log.utopia.invalid/osg",
+        "log_key": "log.utopia.invalid/osg+d2d6f327+AX9Nu34p9q0zcwyPzhHhcYWAn71F2gkJgWATP9Kq7+gB",
+        "type": "envelope-log",
+        "witness_threshold": 2,
+        "witnesses": [
+          "wit1.utopia.invalid+a5ecd6ff+BM3oRqczzniEAjRCGku7LtwViZxTcp24la/SQaIUsvrr",
+          "wit2.utopia.invalid+fce4dbb9+BPnEEDxarFsFnVpC8yCwq+W/bJ0Vkuj7M8VWXwuRUCdC"
+        ]
+      }
+    ],
+    "min_level": 2,
+    "policy_id": "utopia-full-stack-v1",
+    "require": [
+      "signed",
+      "anchored",
+      "attested",
+      "cosigned"
+    ],
+    "require_cem_hardware_attested": false,
+    "schema": "osg.assurance-policy/1"
+  },
+  "charter.schema.json": {
+    "assurance_policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+    "auto_judgment": {
+      "block_on_contested": true,
+      "block_on_court_flag": [
+        "suspension",
+        "struck_down"
+      ],
+      "dispute_window_seconds": 86400,
+      "enabled": true,
+      "escalation_level": 1,
+      "execution_class": "E3",
+      "min_support_level": 5
+    },
+    "bundle_sha256": "3db7891ff72af7797b38ddf5dad719de9f6aeb99d6d3ecf7b2618e437d195687",
+    "charter_id": "UTOPIA-BOND-V1",
+    "engine_wasm_sha256": "5eccc412863eb6c5875e96212e953d7ec19915a0afc7d63cb465b4739cd7d20a",
+    "jurisdiction_id": "utopia",
+    "levels": [
+      {
+        "appeal_within_seconds": 259200,
+        "authority_id": "UTOPIA-AGENCY",
+        "can_close_fork": false,
+        "can_emit_court_flag": false,
+        "decide_within_seconds": 432000,
+        "judgment_panel": {
+          "aggregation": "median",
+          "commit_reveal_required": false,
+          "commit_within_seconds": null,
+          "max_share_per_model_family_bp": null,
+          "min_model_families": null,
+          "models": [
+            {
+              "digest": "sha256:3e3f39e973d8399ec2fb2cac8481484946ae4e3371b58572752a6f9ed6524033",
+              "id": "osg-bond-v1",
+              "model_family": null
+            }
+          ],
+          "panel_size": 2,
+          "quorum": 2,
+          "require_run_attestation": true,
+          "run_within_seconds": 86400,
+          "tolerance_bp": 500
+        },
+        "level": 1,
+        "on_silence": "escalate",
+        "role": "agency"
+      },
+      {
+        "appeal_within_seconds": null,
+        "authority_id": "SUPREME-COURT",
+        "can_close_fork": true,
+        "can_emit_court_flag": true,
+        "decide_within_seconds": 864000,
+        "judgment_panel": null,
+        "level": 2,
+        "on_silence": "upheld",
+        "role": "supreme_court"
+      }
+    ],
+    "outcomes": {
+      "numeric_unit": "CRD"
+    },
+    "required_portals": {
+      "entity_class": "utopia.registry",
+      "license_tags": "utopia.registry",
+      "risk_band": "utopia.registry"
+    },
+    "rule_id": "utopia_licensing_bond",
+    "schema": "osg.charter/1",
+    "separation_policy": null
+  },
+  "court_order.schema.json": {
+    "authority_id": "SUPREME-COURT",
+    "case_id": "CASE-ESC-002",
+    "closure": {
+      "act": "SC-ORD-2026-01",
+      "author": "SUPREME-COURT",
+      "effect_start": "2026-07-01",
+      "operation": "resolve",
+      "scope": "everyone",
+      "source": "https://example.invalid/sc-ord-2026-01",
+      "target_branch": "reduced_rate",
+      "valid_from": "2026-07-01"
+    },
+    "court_flag": null,
+    "fork_id": "U01_bond_multiplier",
+    "level": 2,
+    "notarization": {
+      "anchors": [
+        {
+          "checkpoint": "log.utopia.invalid/osg\n2\njbyCoPurF/OvDB9Yh3ULdgRPS7oAQaH7Nv/PCuV78gI=\n\n— log.utopia.invalid/osg 0tbzJ9kv1QzpAU4TqOdaDIaALiVTMcCgAVLhWrqXYonwJw3Q+klAF8gZkTp4e3bYRKLWPXijsS5pLzXvuQAGXnvMuwU=\n— wit1.utopia.invalid pezW/wAAAABqRQFCGHV8QSWlhgZzHjyzegkinq4Vp1A9WvQ8Lk3Wwz3pOhY/yr05qrW1lRpN8HUVLpKbqSxYDvN+esFBRHNEKFr5DQ==\n— wit2.utopia.invalid /OTbuQAAAABqRQFH8aIuyODxYH749MR//2nMRgpM9oBPO3OqJsWajk02qNtYjvnUfIed263CB6AZRQ9K0Blu9fp+gM5JEze+Y1HUAg==\n",
+          "inclusion_proof": [
+            "bef3be7ba684d64c44d6603f62ef6221f9c25f229f082c6b6f30b1464eeb4d98"
+          ],
+          "leaf_index": 1,
+          "log_id": "log.utopia.invalid/osg",
+          "log_type": "envelope-log",
+          "tree_size": 2
+        }
+      ],
+      "attestations": [
+        {
+          "binding": "enclave-key",
+          "enclave_sig": "Vt2WcmtUFb/T1LCKLBKJEC13ZBTr14D8cRqJ+L7HTtEOZmxXgrbnaAcKcKAGTxh4BQWbxuB4fckQEQLQEjL9BQ==",
+          "evidence": "MIIClzCCASMwgdagAwIBAgIBATAFBgMrZXAwKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMB4XDTI1MDEwMTAwMDAwMFoXDTMwMDEwMTAwMDAwMFowKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMCowBQYDK2VwAyEA8MU5iJk//yD3XGyd2Rln8fEdvUhi1RmkJXSBJApHAzmjIzAhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMAUGAytlcANBAFIbdC4+tmvOmxugIrj50R91qWPnGuUKh50xXBcp6ZrZI3WeXR7B9+Z9exZD6+iozaGen4iU7zo59ENo36i2xQYwggFsMIIBHqADAgECAgECMAUGAytlcDApMScwJQYDVQQDDB5VdG9waWEgU2lsaWNvbiBGb3VuZHJ5IFJvb3QgQ0EwHhcNMjUwMTAxMDAwMDAwWhcNMzAwMTAxMDAwMDAwWjAbMRkwFwYDVQQDDBBVdG9waWEgRGV2aWNlIDAxMCowBQYDK2VwAyEArV4IqDs7H05ddlyVeoIYn0pxzikXk05LJwzuGQCwOFujeTB3MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMCwGCCsGAQOBniUBBCB/B6/XvzkK+XwMmw5rJAwSVWzczg0XjAdDpTDm4ZD7WTAaBggrBgEDgZ4lAgQOVVRPUElBLVNOLTAwMDEwDQYIKwYBA4GeJQMEAQcwBQYDK2VwA0EAP9IwissoQhsmFveKjfMFhjhOKWljPavFSyE+kpM0e3UciA8aL/H51enybtgcJMeoJlESAPGDW6i9BUt5fOVJBA==",
+          "schema": "envelope.attestation/1",
+          "subject": "sha256:23ae420ec11b976c7c62f98040f282c4bc4e41e780cbd97e0ccd3485ba1bd2c0",
+          "type": "hardwired-asic/1"
+        }
+      ],
+      "chain_anchors": [],
+      "cosignatures": [
+        {
+          "key_id": "ed25519:cc5e32fd9edf916b5d9aa6865f2bee63bdc8ee755c170038d33d7ba62855e1e6",
+          "schema": "envelope.cosignature/1",
+          "subject": "sha256:23ae420ec11b976c7c62f98040f282c4bc4e41e780cbd97e0ccd3485ba1bd2c0",
+          "value": "gpXOwOPrz8rKRL0v8DT2oqaNPka4A+dHQsn4jjE6Dd4/5CiZ7qz1cCNHBffQ8jG3VDhDy/NkhwZVqVcbAJ5eDA=="
+        }
+      ],
+      "notarized_at": "2026-07-01T12:00:00Z",
+      "schema": "osg.notarization/1",
+      "signers": [
+        {
+          "alg": "ed25519",
+          "key_id": "ed25519:00c312e8e5341e3ff2d30419b9d297e4015d0ed009f832e6ad750e11af7b4db4",
+          "value": "uVHxUyYjxbUpeeWdw+MzecR2BEQilFwFVpguXiyFM6cFoxF9wCvQgq6QsSZ+rSiqTjypcIpqV1n14aeTAAnBDA=="
+        }
+      ],
+      "stack": null,
+      "subject_id": "sha256:23ae420ec11b976c7c62f98040f282c4bc4e41e780cbd97e0ccd3485ba1bd2c0",
+      "subject_kind": "court_order"
+    },
+    "order_id": "SC-ORD-2026-01",
+    "order_kind": "closure",
+    "schema": "osg.court-order/1",
+    "sig_set": [
+      {
+        "alg": "ed25519",
+        "key_id": "ed25519:03892e55f4783b3bae05764a73b567a2373888badaff3c5a10f3f056d78c267f",
+        "value": "nUeiPFYjYGTmjIhUo+nnfSehMfR6MgpTYp2aoAZV3G2Ux2n2X8Lz5gVrxg76BwdjBTH8Zb1Ol1mXA1FqRapaBA=="
+      }
+    ]
+  },
+  "decision.schema.json": {
+    "case_id": "CASE-ESC-002",
+    "cited_provisions": [
+      "act_alpha_2025:art.1"
+    ],
+    "deviation": {
+      "reasons": "Text governs pending binding resolution."
+    },
+    "level": 1,
+    "notarization": null,
+    "outcome": "125000.00",
+    "reasons": "Agency applies full statutory bond rate.",
+    "schema": "osg.decision/1",
+    "sig_set": [
+      {
+        "alg": "ed25519",
+        "key_id": "ed25519:4571ebab7fbd31a099bed0e17e45c3b876031a43d02558b57d7aa2fbc4812d37",
+        "value": "wuD4ykj/qx7IIsd2dkhlI3QQf0cxSB9JUUtRTnu+GC77NOrdV/lLQj7Wl6cQBWtPZBLH/2Riv9Rw+iDDYAtdBw=="
+      }
+    ]
+  },
+  "decision_case.schema.json": {
+    "as_of_date": "2026-07-01",
+    "auto_judgment": {
+      "escalation_reasons": [],
+      "execution_class": "E3",
+      "mode": "automatic",
+      "notarization": {
+        "anchors": [
+          {
+            "checkpoint": "log.utopia.invalid/osg\n2\nbDb9ibCGI9Itz1LUwZit5v7fwuyeW6zkPEWwuCwdXlk=\n\n— log.utopia.invalid/osg 0tbzJ0hrqRXbRwQzpwxFw79KS/DVr9RqCGtckQmD9FMnz/KZxjzw01x3XaXbTGN8NXaJhPUENbTWRglKMX63nG2I/g4=\n— wit1.utopia.invalid pezW/wAAAABqRQFFfGfaQSKYmZbYDWnCSph6vXO/V/XjXxk9ei8ANEgeQb8Y2dxDW8ewZHh3ELGPpjvIxGzy2zeqGQrUQlP/6tigDQ==\n— wit2.utopia.invalid /OTbuQAAAABqRQFKOepDE8lrjPAE5SaoSY6yqXbTH9iEb+HPdY5hxhot1eU8v4xs90KmauRSNzMHQyQdBU4QqzyrNUAl7hoQbMZ3Cg==\n",
+            "inclusion_proof": [
+              "bef3be7ba684d64c44d6603f62ef6221f9c25f229f082c6b6f30b1464eeb4d98"
+            ],
+            "leaf_index": 1,
+            "log_id": "log.utopia.invalid/osg",
+            "log_type": "envelope-log",
+            "tree_size": 2
+          }
+        ],
+        "attestations": [
+          {
+            "binding": "enclave-key",
+            "enclave_sig": "0xeStGNwKumGrcqAHPpODC+Ir96QGbZJN+38Y6pwvJUOFORa+p/HWqEdDwTS0kLntds5dxuqLsfqzYxBTSXHDA==",
+            "evidence": "MIIClzCCASMwgdagAwIBAgIBATAFBgMrZXAwKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMB4XDTI1MDEwMTAwMDAwMFoXDTMwMDEwMTAwMDAwMFowKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMCowBQYDK2VwAyEA8MU5iJk//yD3XGyd2Rln8fEdvUhi1RmkJXSBJApHAzmjIzAhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMAUGAytlcANBAFIbdC4+tmvOmxugIrj50R91qWPnGuUKh50xXBcp6ZrZI3WeXR7B9+Z9exZD6+iozaGen4iU7zo59ENo36i2xQYwggFsMIIBHqADAgECAgECMAUGAytlcDApMScwJQYDVQQDDB5VdG9waWEgU2lsaWNvbiBGb3VuZHJ5IFJvb3QgQ0EwHhcNMjUwMTAxMDAwMDAwWhcNMzAwMTAxMDAwMDAwWjAbMRkwFwYDVQQDDBBVdG9waWEgRGV2aWNlIDAxMCowBQYDK2VwAyEArV4IqDs7H05ddlyVeoIYn0pxzikXk05LJwzuGQCwOFujeTB3MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMCwGCCsGAQOBniUBBCB/B6/XvzkK+XwMmw5rJAwSVWzczg0XjAdDpTDm4ZD7WTAaBggrBgEDgZ4lAgQOVVRPUElBLVNOLTAwMDEwDQYIKwYBA4GeJQMEAQcwBQYDK2VwA0EAP9IwissoQhsmFveKjfMFhjhOKWljPavFSyE+kpM0e3UciA8aL/H51enybtgcJMeoJlESAPGDW6i9BUt5fOVJBA==",
+            "schema": "envelope.attestation/1",
+            "subject": "sha256:c8f2e176ecba8c26f0f7500fe9b3806aa78c6f70b0ab1e122daed3c26e21069d",
+            "type": "hardwired-asic/1"
+          }
+        ],
+        "chain_anchors": [],
+        "cosignatures": [
+          {
+            "key_id": "ed25519:cc5e32fd9edf916b5d9aa6865f2bee63bdc8ee755c170038d33d7ba62855e1e6",
+            "schema": "envelope.cosignature/1",
+            "subject": "sha256:c8f2e176ecba8c26f0f7500fe9b3806aa78c6f70b0ab1e122daed3c26e21069d",
+            "value": "8Ron7TVXykdA9qR8z6GZiKW3V4ChwkZYiaqflzhJl1syxJRoL1ImLcBdCxyeTA+x2IVc5VIIIEy5kT/XewSWAA=="
+          }
+        ],
+        "notarized_at": "2026-07-01T12:00:00Z",
+        "schema": "osg.notarization/1",
+        "signers": [
+          {
+            "alg": "ed25519",
+            "key_id": "ed25519:00c312e8e5341e3ff2d30419b9d297e4015d0ed009f832e6ad750e11af7b4db4",
+            "value": "s7N4wi6WvX/R6fKrl8EpIaCNvgOOjRmKXRo//XAxjgV8v4IrutY4b5/KGl6Ja7jOr0NmW0fsf+wkXQGUlDSuCg=="
+          }
+        ],
+        "stack": {
+          "bundle_sha256": "3db7891ff72af7797b38ddf5dad719de9f6aeb99d6d3ecf7b2618e437d195687",
+          "engine_wasm_sha256": "5eccc412863eb6c5875e96212e953d7ec19915a0afc7d63cb465b4739cd7d20a",
+          "input_refs": [
+            {
+              "fact_id": "sha256:bdb6adeda96019e772a0f92852c54f4aace5fbe7978739ef1faa9ea3d94af8b2",
+              "policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+              "portal_id": "utopia.registry"
+            },
+            {
+              "fact_id": "sha256:172ba7df8ca5539479a8f63ae50b50f8b0f5e50bc3ff38f54bedf8f85f8ec33b",
+              "policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+              "portal_id": "utopia.registry"
+            },
+            {
+              "fact_id": "sha256:254cb78fd1128497783b1f4fb5dc9b7606026c5564c98da6e5c3154d3392b2b6",
+              "policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+              "portal_id": "utopia.registry"
+            }
+          ],
+          "model_digest": null
+        },
+        "subject_id": "sha256:c8f2e176ecba8c26f0f7500fe9b3806aa78c6f70b0ab1e122daed3c26e21069d",
+        "subject_kind": "receipt"
+      },
+      "outcome": "135000.00",
+      "trace_digest": "sha256:c8f2e176ecba8c26f0f7500fe9b3806aa78c6f70b0ab1e122daed3c26e21069d"
+    },
+    "case_id": "CASE-L5-001",
+    "charter_id": "UTOPIA-BOND-V1",
+    "fact_ids": [
+      "sha256:bdb6adeda96019e772a0f92852c54f4aace5fbe7978739ef1faa9ea3d94af8b2",
+      "sha256:172ba7df8ca5539479a8f63ae50b50f8b0f5e50bc3ff38f54bedf8f85f8ec33b",
+      "sha256:254cb78fd1128497783b1f4fb5dc9b7606026c5564c98da6e5c3154d3392b2b6"
+    ],
+    "facts_digest": "sha256:51edaebb92a54e3d763818a0bd26d660c86191c83576aa56f3e6aa3f5518099d",
+    "opened_by": "party",
+    "party": "REG-1/acme",
+    "schema": "osg.case/1",
+    "sig_set": [
+      {
+        "alg": "ed25519",
+        "key_id": "ed25519:8bd231ee6f4c1f4cc1f4fd8548ea290da00b25d3fa2f743d7d70719f6d79331f",
+        "value": "av2hEN7UMT90dbNX/+MP5FFhwSeAGu0g6LzaeSi2oSmVbIvQ+oEdQfUbuvotRcFDWg5AdZCxQ6xYA+gRYYkzDQ=="
+      }
+    ]
+  },
+  "notarization.schema.json": {
+    "anchors": [
+      {
+        "checkpoint": "log.utopia.invalid/osg\n2\nbDb9ibCGI9Itz1LUwZit5v7fwuyeW6zkPEWwuCwdXlk=\n\n— log.utopia.invalid/osg 0tbzJ0hrqRXbRwQzpwxFw79KS/DVr9RqCGtckQmD9FMnz/KZxjzw01x3XaXbTGN8NXaJhPUENbTWRglKMX63nG2I/g4=\n— wit1.utopia.invalid pezW/wAAAABqRQFFfGfaQSKYmZbYDWnCSph6vXO/V/XjXxk9ei8ANEgeQb8Y2dxDW8ewZHh3ELGPpjvIxGzy2zeqGQrUQlP/6tigDQ==\n— wit2.utopia.invalid /OTbuQAAAABqRQFKOepDE8lrjPAE5SaoSY6yqXbTH9iEb+HPdY5hxhot1eU8v4xs90KmauRSNzMHQyQdBU4QqzyrNUAl7hoQbMZ3Cg==\n",
+        "inclusion_proof": [
+          "bef3be7ba684d64c44d6603f62ef6221f9c25f229f082c6b6f30b1464eeb4d98"
+        ],
+        "leaf_index": 1,
+        "log_id": "log.utopia.invalid/osg",
+        "log_type": "envelope-log",
+        "tree_size": 2
+      }
+    ],
+    "attestations": [
+      {
+        "binding": "enclave-key",
+        "enclave_sig": "0xeStGNwKumGrcqAHPpODC+Ir96QGbZJN+38Y6pwvJUOFORa+p/HWqEdDwTS0kLntds5dxuqLsfqzYxBTSXHDA==",
+        "evidence": "MIIClzCCASMwgdagAwIBAgIBATAFBgMrZXAwKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMB4XDTI1MDEwMTAwMDAwMFoXDTMwMDEwMTAwMDAwMFowKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMCowBQYDK2VwAyEA8MU5iJk//yD3XGyd2Rln8fEdvUhi1RmkJXSBJApHAzmjIzAhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMAUGAytlcANBAFIbdC4+tmvOmxugIrj50R91qWPnGuUKh50xXBcp6ZrZI3WeXR7B9+Z9exZD6+iozaGen4iU7zo59ENo36i2xQYwggFsMIIBHqADAgECAgECMAUGAytlcDApMScwJQYDVQQDDB5VdG9waWEgU2lsaWNvbiBGb3VuZHJ5IFJvb3QgQ0EwHhcNMjUwMTAxMDAwMDAwWhcNMzAwMTAxMDAwMDAwWjAbMRkwFwYDVQQDDBBVdG9waWEgRGV2aWNlIDAxMCowBQYDK2VwAyEArV4IqDs7H05ddlyVeoIYn0pxzikXk05LJwzuGQCwOFujeTB3MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMCwGCCsGAQOBniUBBCB/B6/XvzkK+XwMmw5rJAwSVWzczg0XjAdDpTDm4ZD7WTAaBggrBgEDgZ4lAgQOVVRPUElBLVNOLTAwMDEwDQYIKwYBA4GeJQMEAQcwBQYDK2VwA0EAP9IwissoQhsmFveKjfMFhjhOKWljPavFSyE+kpM0e3UciA8aL/H51enybtgcJMeoJlESAPGDW6i9BUt5fOVJBA==",
+        "schema": "envelope.attestation/1",
+        "subject": "sha256:c8f2e176ecba8c26f0f7500fe9b3806aa78c6f70b0ab1e122daed3c26e21069d",
+        "type": "hardwired-asic/1"
+      }
+    ],
+    "chain_anchors": [],
+    "cosignatures": [
+      {
+        "key_id": "ed25519:cc5e32fd9edf916b5d9aa6865f2bee63bdc8ee755c170038d33d7ba62855e1e6",
+        "schema": "envelope.cosignature/1",
+        "subject": "sha256:c8f2e176ecba8c26f0f7500fe9b3806aa78c6f70b0ab1e122daed3c26e21069d",
+        "value": "8Ron7TVXykdA9qR8z6GZiKW3V4ChwkZYiaqflzhJl1syxJRoL1ImLcBdCxyeTA+x2IVc5VIIIEy5kT/XewSWAA=="
+      }
+    ],
+    "notarized_at": "2026-07-01T12:00:00Z",
+    "schema": "osg.notarization/1",
+    "signers": [
+      {
+        "alg": "ed25519",
+        "key_id": "ed25519:00c312e8e5341e3ff2d30419b9d297e4015d0ed009f832e6ad750e11af7b4db4",
+        "value": "s7N4wi6WvX/R6fKrl8EpIaCNvgOOjRmKXRo//XAxjgV8v4IrutY4b5/KGl6Ja7jOr0NmW0fsf+wkXQGUlDSuCg=="
+      }
+    ],
+    "stack": {
+      "bundle_sha256": "3db7891ff72af7797b38ddf5dad719de9f6aeb99d6d3ecf7b2618e437d195687",
+      "engine_wasm_sha256": "5eccc412863eb6c5875e96212e953d7ec19915a0afc7d63cb465b4739cd7d20a",
+      "input_refs": [
+        {
+          "fact_id": "sha256:bdb6adeda96019e772a0f92852c54f4aace5fbe7978739ef1faa9ea3d94af8b2",
+          "policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+          "portal_id": "utopia.registry"
+        },
+        {
+          "fact_id": "sha256:172ba7df8ca5539479a8f63ae50b50f8b0f5e50bc3ff38f54bedf8f85f8ec33b",
+          "policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+          "portal_id": "utopia.registry"
+        },
+        {
+          "fact_id": "sha256:254cb78fd1128497783b1f4fb5dc9b7606026c5564c98da6e5c3154d3392b2b6",
+          "policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+          "portal_id": "utopia.registry"
+        }
+      ],
+      "model_digest": null
+    },
+    "subject_id": "sha256:c8f2e176ecba8c26f0f7500fe9b3806aa78c6f70b0ab1e122daed3c26e21069d",
+    "subject_kind": "receipt"
+  },
+  "panel_run.schema.json": {
+    "case_id": "CASE-ESC-002",
+    "inference_proof_ids": [],
+    "input_digest": "sha256:51edaebb92a54e3d763818a0bd26d660c86191c83576aa56f3e6aa3f5518099d",
+    "level": 1,
+    "notarization": {
+      "anchors": [
+        {
+          "checkpoint": "log.utopia.invalid/osg\n2\nn2NNjrNOdSFK9eX2tzYiC3dGuBB3sNsAUlCMx+dqY8o=\n\n— log.utopia.invalid/osg 0tbzJ66SONOfqSCIFFPo/3f4zBq+O8OYMbjVn6Jvz7sLWhwEYNpBDjZV33ERdtIFleQZZxxtoPzY1xX+PYWk7MA8BQ0=\n— wit1.utopia.invalid pezW/wAAAABqRQFCbDmSqJfWhUJfFVKmaVNDlIix3k06Wo+/4whl3aPoVgTZCD/hplS2LmHMQ298QDszVxawJRDxmHUs1zf1YI/jBA==\n— wit2.utopia.invalid /OTbuQAAAABqRQFHhLRfmpcFDSVD1RRzCbKbsq5hJIFDEC8y/9cAJqfr/ePEpWafY7BXlv+DkVcQ9hF53JHkhbIvHUoM8LUgCle8Cg==\n",
+          "inclusion_proof": [
+            "bef3be7ba684d64c44d6603f62ef6221f9c25f229f082c6b6f30b1464eeb4d98"
+          ],
+          "leaf_index": 1,
+          "log_id": "log.utopia.invalid/osg",
+          "log_type": "envelope-log",
+          "tree_size": 2
+        }
+      ],
+      "attestations": [
+        {
+          "binding": "enclave-key",
+          "enclave_sig": "k2DKajuY5ncvNvvr4efgGz5HarQHKEgpkX4IqKrOY+zQcs5sG/PqWVBvZ9DS9U1hm4tJc1YBQO1y9ZnITCJ9Dg==",
+          "evidence": "MIIClzCCASMwgdagAwIBAgIBATAFBgMrZXAwKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMB4XDTI1MDEwMTAwMDAwMFoXDTMwMDEwMTAwMDAwMFowKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMCowBQYDK2VwAyEA8MU5iJk//yD3XGyd2Rln8fEdvUhi1RmkJXSBJApHAzmjIzAhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMAUGAytlcANBAFIbdC4+tmvOmxugIrj50R91qWPnGuUKh50xXBcp6ZrZI3WeXR7B9+Z9exZD6+iozaGen4iU7zo59ENo36i2xQYwggFsMIIBHqADAgECAgECMAUGAytlcDApMScwJQYDVQQDDB5VdG9waWEgU2lsaWNvbiBGb3VuZHJ5IFJvb3QgQ0EwHhcNMjUwMTAxMDAwMDAwWhcNMzAwMTAxMDAwMDAwWjAbMRkwFwYDVQQDDBBVdG9waWEgRGV2aWNlIDAxMCowBQYDK2VwAyEArV4IqDs7H05ddlyVeoIYn0pxzikXk05LJwzuGQCwOFujeTB3MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMCwGCCsGAQOBniUBBCB/B6/XvzkK+XwMmw5rJAwSVWzczg0XjAdDpTDm4ZD7WTAaBggrBgEDgZ4lAgQOVVRPUElBLVNOLTAwMDEwDQYIKwYBA4GeJQMEAQcwBQYDK2VwA0EAP9IwissoQhsmFveKjfMFhjhOKWljPavFSyE+kpM0e3UciA8aL/H51enybtgcJMeoJlESAPGDW6i9BUt5fOVJBA==",
+          "schema": "envelope.attestation/1",
+          "subject": "sha256:963255e2e944502df4c6107b9a36bc814d8e48c22964e30954252173e8d62244",
+          "type": "hardwired-asic/1"
+        }
+      ],
+      "chain_anchors": [],
+      "cosignatures": [
+        {
+          "key_id": "ed25519:cc5e32fd9edf916b5d9aa6865f2bee63bdc8ee755c170038d33d7ba62855e1e6",
+          "schema": "envelope.cosignature/1",
+          "subject": "sha256:963255e2e944502df4c6107b9a36bc814d8e48c22964e30954252173e8d62244",
+          "value": "q8j7GDWLOpshsyQovtjLAzySQ+/AwtJm9N4ZqNW1ouxdekFmy6CaJxIKVY6TygVHXVFe0cQSnMUxm4D8ypltAA=="
+        }
+      ],
+      "notarized_at": "2026-07-01T12:00:00Z",
+      "schema": "osg.notarization/1",
+      "signers": [
+        {
+          "alg": "ed25519",
+          "key_id": "ed25519:00c312e8e5341e3ff2d30419b9d297e4015d0ed009f832e6ad750e11af7b4db4",
+          "value": "57rqR2no5Wb7V60sHGsbusd/+fMpnGoj8SAV8ISU8LSQQSED34KLyl3apEm5VvzCdbtTibtOD1j2/bEbejw3Cw=="
+        }
+      ],
+      "stack": null,
+      "subject_id": "sha256:963255e2e944502df4c6107b9a36bc814d8e48c22964e30954252173e8d62244",
+      "subject_kind": "panel_run"
+    },
+    "operator_id": "OP-1",
+    "runs": [
+      {
+        "model_digest": "sha256:3e3f39e973d8399ec2fb2cac8481484946ae4e3371b58572752a6f9ed6524033",
+        "model_id": "osg-bond-v1",
+        "outcome": "75000.00",
+        "reasons_digest": "sha256:9f5263f0ec068c188fb026844e938a26789b1684a0974720e229a59f4ad27164"
+      }
+    ],
+    "salt": null,
+    "schema": "osg.panel-run/1",
+    "sig": {
+      "alg": "ed25519",
+      "key_id": "ed25519:6f2a4202ec07d55fd11e0cf0b0de954ed6fed3c108afe062ef9ad7c60ce0a212",
+      "value": "muDk2aYiuVDSc6LU/6YtnqLqTK86j9ypDDOyROdgx5qQH40RB6bViLJg1/9b0l1kKr08Meeogh+erUkR2sA5AA=="
+    }
+  },
+  "portal.schema.json": {
+    "fact_keys": [
+      "entity_class",
+      "license_tags",
+      "risk_band"
+    ],
+    "jurisdiction_id": "utopia",
+    "max_staleness_seconds": 7200,
+    "policy_digest": "sha256:1af47c3f1b59207b94e9d3d1dc9cc7e40387089f789053e7c73dc2f6ebe356b3",
+    "portal_id": "utopia.registry",
+    "publishers": [
+      {
+        "id": "UTOPIA-REG",
+        "keys": [
+          "beb0fda30ef16d639f23e1bfcfa6a4a96602b7d82c387eaedbfbdcbe5deaf30c"
+        ],
+        "threshold": 1
+      }
+    ],
+    "schema": "osg.portal/1",
+    "stream_kind": "registry"
+  },
+  "portal_fact.schema.json": {
+    "fact_id": "sha256:bdb6adeda96019e772a0f92852c54f4aace5fbe7978739ef1faa9ea3d94af8b2",
+    "field": "entity_class",
+    "notarization": {
+      "anchors": [
+        {
+          "checkpoint": "log.utopia.invalid/osg\n2\nxiG+CVRmSkLp+JpKxJe2JdpducOVPmEf3yVaPiZOcHw=\n\n— log.utopia.invalid/osg 0tbzJ6XtHXGh4zC1+GIUJ5FVTh4Smcr8jDOmTj9cBen3CtGN936mor0Kh6ujTweDAsfn0vHDdc3w4vGMauKdA7Fm1QU=\n— wit1.utopia.invalid pezW/wAAAABqRPpCZIN8hzZuik51SvQY/9I2koq/nOC3zpT0hFf/1tge+AA9zKF8dweL2EeGL15FSLaTZYOdkzLNWEGvvHyHxq+6Bw==\n— wit2.utopia.invalid /OTbuQAAAABqRPpH0DrQ8BZDTxlllreMlJeutjBzLze6zYj7FtzHWNK94NjUGJU1Bwc4WjF72HAnRtTbEo02FV9ZVxrn3Jsn1xXFDQ==\n",
+          "inclusion_proof": [
+            "bef3be7ba684d64c44d6603f62ef6221f9c25f229f082c6b6f30b1464eeb4d98"
+          ],
+          "leaf_index": 1,
+          "log_id": "log.utopia.invalid/osg",
+          "log_type": "envelope-log",
+          "tree_size": 2
+        }
+      ],
+      "attestations": [
+        {
+          "binding": "enclave-key",
+          "enclave_sig": "X0v7Lyw8LyCfvuFiQamANEf3Ijxmsi6iMoZH/zdo65mnH4jK/WQvBbHyDjnDqx7mDKR5KaTH+0rPpeSuKyH0Bg==",
+          "evidence": "MIIClzCCASMwgdagAwIBAgIBATAFBgMrZXAwKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMB4XDTI1MDEwMTAwMDAwMFoXDTMwMDEwMTAwMDAwMFowKTEnMCUGA1UEAwweVXRvcGlhIFNpbGljb24gRm91bmRyeSBSb290IENBMCowBQYDK2VwAyEA8MU5iJk//yD3XGyd2Rln8fEdvUhi1RmkJXSBJApHAzmjIzAhMA8GA1UdEwEB/wQFMAMBAf8wDgYDVR0PAQH/BAQDAgIEMAUGAytlcANBAFIbdC4+tmvOmxugIrj50R91qWPnGuUKh50xXBcp6ZrZI3WeXR7B9+Z9exZD6+iozaGen4iU7zo59ENo36i2xQYwggFsMIIBHqADAgECAgECMAUGAytlcDApMScwJQYDVQQDDB5VdG9waWEgU2lsaWNvbiBGb3VuZHJ5IFJvb3QgQ0EwHhcNMjUwMTAxMDAwMDAwWhcNMzAwMTAxMDAwMDAwWjAbMRkwFwYDVQQDDBBVdG9waWEgRGV2aWNlIDAxMCowBQYDK2VwAyEArV4IqDs7H05ddlyVeoIYn0pxzikXk05LJwzuGQCwOFujeTB3MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMCwGCCsGAQOBniUBBCB/B6/XvzkK+XwMmw5rJAwSVWzczg0XjAdDpTDm4ZD7WTAaBggrBgEDgZ4lAgQOVVRPUElBLVNOLTAwMDEwDQYIKwYBA4GeJQMEAQcwBQYDK2VwA0EAP9IwissoQhsmFveKjfMFhjhOKWljPavFSyE+kpM0e3UciA8aL/H51enybtgcJMeoJlESAPGDW6i9BUt5fOVJBA==",
+          "schema": "envelope.attestation/1",
+          "subject": "sha256:bdb6adeda96019e772a0f92852c54f4aace5fbe7978739ef1faa9ea3d94af8b2",
+          "type": "hardwired-asic/1"
+        }
+      ],
+      "chain_anchors": [],
+      "cosignatures": [
+        {
+          "key_id": "ed25519:cc5e32fd9edf916b5d9aa6865f2bee63bdc8ee755c170038d33d7ba62855e1e6",
+          "schema": "envelope.cosignature/1",
+          "subject": "sha256:bdb6adeda96019e772a0f92852c54f4aace5fbe7978739ef1faa9ea3d94af8b2",
+          "value": "ks00MBp4VJSM+Caj+GO+KRHoutSn+DycLmVp41mvwFYINvBe3H5J7RMS82n8dnsOn63JTpzd+8o2xylfB+BVCQ=="
+        }
+      ],
+      "notarized_at": "2026-07-01T11:30:00Z",
+      "schema": "osg.notarization/1",
+      "signers": [
+        {
+          "alg": "ed25519",
+          "key_id": "ed25519:00c312e8e5341e3ff2d30419b9d297e4015d0ed009f832e6ad750e11af7b4db4",
+          "value": "5RjGIX2OTwrhUyoAVzsCa4LMSgvUAQgiudymE5L4Ywyw9diyqbITVsFdgBeialhAuqdvrnKn45ZNGgmlnMdXDg=="
+        }
+      ],
+      "stack": null,
+      "subject_id": "sha256:bdb6adeda96019e772a0f92852c54f4aace5fbe7978739ef1faa9ea3d94af8b2",
+      "subject_kind": "fact"
+    },
+    "observed_at": "2026-07-01T11:30:00Z",
+    "portal_id": "utopia.registry",
+    "publisher_id": "UTOPIA-REG",
+    "schema": "osg.fact/1",
+    "sig_set": [
+      {
+        "alg": "ed25519",
+        "key_id": "ed25519:268a1297052ed500d38a3aa3240681a55f9be897e4a009698e01c798d4b95b8b",
+        "value": "dpJvMJvz1NEmRD98KnE2ljxOssxhNP05+p+3ssrBabYN1/ftD3dTsK6q0liyeNqxRRd0Y6VR528Cl2941M6pCg=="
+      }
+    ],
+    "subject_id": "ent:acme",
+    "supersedes": null,
+    "valid_from": "2024-01-01",
+    "valid_until": null,
+    "value": "standard"
+  }
+}

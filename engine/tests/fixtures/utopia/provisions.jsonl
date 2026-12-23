@@ -1,0 +1,6 @@
+{"address": {"act": "act_alpha_2025", "article": "1"}, "address_id": "act_alpha_2025:art.1", "text": "Base licensing bond for regulated entities.", "valid_from": "2024-01-01", "valid_to": null, "version": "v1_original"}
+{"address": {"act": "act_alpha_2025", "article": "2"}, "address_id": "act_alpha_2025:art.2", "text": "Additional bond per active license tag.", "valid_from": "2024-01-01", "valid_to": null, "version": "v1_original"}
+{"address": {"act": "act_alpha_2025", "article": "3"}, "address_id": "act_alpha_2025:art.3", "text": "Risk band schedule and reduction ratio.", "valid_from": "2024-01-01", "valid_to": null, "version": "v1_original"}
+{"address": {"act": "act_alpha_2025", "article": "4"}, "address_id": "act_alpha_2025:art.4", "text": "Temporary surcharge provision added by Act Beta and revoked by Act Gamma.", "valid_from": "2026-06-01", "valid_to": "2026-12-31", "version": "v2_act_beta_2026"}
+{"address": {"act": "act_beta_2026", "article": "1"}, "address_id": "act_beta_2026:art.1", "text": "Act Beta resolves U01 and introduces temporary surcharge.", "valid_from": "2026-06-01", "valid_to": null, "version": "v1_original"}
+{"address": {"act": "act_gamma_2027", "article": "1"}, "address_id": "act_gamma_2027:art.1", "text": "Act Gamma revokes the temporary surcharge.", "valid_from": "2027-01-01", "valid_to": null, "version": "v1_original"}

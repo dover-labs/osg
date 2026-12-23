@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doverlabs.xyz/schema/osg/result.schema.json",
+  "title": "Evaluation Result",
+  "description": "Output of a rule evaluation, including working answer, ghost status, active forks, on-demand branches, court flags, and source trace.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "subject",
+    "subject_assumed",
+    "date",
+    "regime",
+    "working_answer",
+    "computed",
+    "ghost",
+    "ghost_reason",
+    "ghost_reasons",
+    "active_forks",
+    "branch_evaluations",
+    "court_flags",
+    "trace"
+  ],
+  "properties": {
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_assumed": {
+      "type": "boolean"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "regime": {
+      "type": "string",
+      "minLength": 1
+    },
+    "working_answer": {
+      "type": ["object", "null"],
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "null"]
+      }
+    },
+    "computed": {
+      "type": ["object", "null"],
+      "additionalProperties": {
+        "type": ["string", "number", "boolean", "null"]
+      }
+    },
+    "ghost": {
+      "type": "boolean"
+    },
+    "ghost_reason": {
+      "type": ["string", "null"],
+      "enum": ["unsupported", "override", "proposal", null]
+    },
+    "ghost_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["unsupported", "override", "proposal"]
+      }
+    },
+    "active_forks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "support_level",
+          "state",
+          "default_branch",
+          "chosen_branch",
+          "provisions",
+          "branches"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "support_level": { "type": "integer", "minimum": 0, "maximum": 5 },
+          "state": { "type": "string", "enum": ["open", "contested", "closed"] },
+          "default_branch": { "type": ["string", "null"] },
+          "chosen_branch": { "type": ["string", "null"] },
+          "provisions": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "evidence_active": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "closure": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "closure.schema.json" }
+            ]
+          },
+          "court": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "court_flag.schema.json" }
+            ]
+          },
+          "owner_reviewed": { "type": "boolean" },
+          "canons": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "branches": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "branch_evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fork_choices", "is_default", "ghost", "ghost_reason", "ghost_reasons"],
+        "properties": {
+          "fork_choices": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "is_default": { "type": "boolean" },
+          "ghost": { "type": "boolean" },
+          "ghost_reason": {
+            "type": ["string", "null"],
+            "enum": ["unsupported", "override", "proposal", null]
+          },
+          "ghost_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["unsupported", "override", "proposal"]
+            }
+          }
+        }
+      }
+    },
+    "court_flags": {
+      "type": "array",
+      "items": {
+        "$ref": "court_flag.schema.json"
+      }
+    },
+    "trace": {
+      "type": "object",
+      "required": ["inputs", "constants", "steps"],
+      "properties": {
+        "inputs": { "type": "array" },
+        "constants": { "type": "array" },
+        "steps": { "type": "array" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "ghost": { "const": true } }
+      },
+      "then": {
+        "properties": { "working_answer": { "type": "null" } }
+      }
+    }
+  ]
+}

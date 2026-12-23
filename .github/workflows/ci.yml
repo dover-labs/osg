@@ -1,0 +1,78 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Activate pinned Rust toolchain from rust-toolchain.toml
+        run: rustup show && rustc --version && cargo --version
+
+      - name: Install schema and test dependencies
+        run: python -m pip install --upgrade pip pytest jsonschema
+
+      - name: Validate OSG schemas and declarative rules
+        run: python -B scripts/validate_schemas.py
+
+      - name: Run Python test suite
+        run: python -B -m pytest -q
+
+      - name: Run Rust clippy (engine)
+        run: cargo clippy --manifest-path engine/Cargo.toml --all-targets --locked -- -D warnings
+
+      - name: Run Rust test suite (engine)
+        run: cargo test --manifest-path engine/Cargo.toml --locked
+
+      - name: Build Rust engine library for wasm32-unknown-unknown
+        run: cargo build --manifest-path engine/Cargo.toml --lib --release --locked --target wasm32-unknown-unknown
+
+      - name: Run Rust clippy (engine-wasm)
+        run: cargo clippy --manifest-path engine-wasm/Cargo.toml --all-targets --locked -- -D warnings
+
+      - name: Run Rust test suite (engine-wasm)
+        run: cargo test --manifest-path engine-wasm/Cargo.toml --locked
+
+      - name: Build browser Wasm module and Utopia bundle into web/dist
+        run: python -B scripts/build_web.py
+
+      - name: Scan built web/dist artifacts for local machine paths
+        run: node web/tests/artifact_scan.mjs
+
+      - name: Check Wasm import list and exports
+        run: node web/tests/imports.mjs
+
+      - name: Run Node parity, error, memory, and fuzz suites
+        run: |
+          node web/tests/parity.mjs
+          node web/tests/decisions_parity.mjs
+
+      - name: Install test-only web devDependencies and check TypeScript declarations
+        run: |
+          npm ci --ignore-scripts --prefix web
+          ./web/node_modules/.bin/tsc --noEmit --strict --target es2022 --module es2022 --moduleResolution bundler web/tests/typecheck.ts
+
+      - name: Run Rust clippy and release tests (OSG Modules 02-04)
+        run: |
+          cargo clippy --manifest-path modules/Cargo.toml --workspace --all-targets -- -D warnings
+          cargo test --manifest-path modules/Cargo.toml --workspace --release
+
+      - name: Verify zero-import Wasm32 runtime (OSG Modules 02-04)
+        run: |
+          cargo build --manifest-path modules/Cargo.toml --release --target wasm32-unknown-unknown -p osg-decisions-wasm
+          node modules/decisions-wasm/tests/wasm_runtime.mjs

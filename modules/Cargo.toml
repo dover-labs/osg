@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = [
+    "assurance",
+    "portals",
+    "governance",
+    "decisions",
+    "decisions-wasm",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+osg-engine = { path = "../engine" }
+envelope = { git = "https://github.com/dover-labs/envelope.git", tag = "v1.0.0-rc2" }
+envelope-jev = { git = "https://github.com/dover-labs/envelope.git", tag = "v1.0.0-rc2" }
+rito = { git = "https://github.com/dover-labs/rito.git", tag = "v1.0.0-rc2" }
+rp = { git = "https://github.com/dover-labs/rulediff.git", tag = "v1.0.0-rc2" }
+cem-core = { git = "https://github.com/dover-labs/cem.git", tag = "v1.0.0-rc1" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

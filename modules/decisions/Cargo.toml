@@ -1,0 +1,32 @@
+[package]
+name = "osg-decisions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OSG Module 02: automatic judgment, Rito VSet draws & dispute windows, commit-reveal anti-corruption panels, currency-agnostic fault proofs, and Module 01 court feedback."
+
+[lib]
+name = "osg_decisions"
+path = "src/lib.rs"
+
+[[bin]]
+name = "osg-decisions"
+path = "src/main.rs"
+
+[dependencies]
+osg-engine.workspace = true
+osg-assurance = { path = "../assurance" }
+osg-portals = { path = "../portals" }
+osg-governance = { path = "../governance" }
+envelope.workspace = true
+rito.workspace = true
+rp.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+ciborium = "0.2.2"
+p384 = { version = "0.13.1", default-features = false, features = ["ecdsa", "sha384"] }
+envelope-jev.workspace = true
+cem-core.workspace = true
+osg-decisions-wasm = { path = "../decisions-wasm" }

@@ -1,0 +1,19 @@
+[package]
+name = "osg-decisions-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Zero-import WebAssembly C-ABI binding for OSG unison governance composing envelope, envelope-jev, rito, rulediff, and cem-core."
+
+[lib]
+name = "osg_decisions_wasm"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+osg-assurance = { path = "../assurance" }
+osg-portals = { path = "../portals" }
+osg-governance = { path = "../governance" }
+osg-decisions = { path = "../decisions" }
+serde.workspace = true
+serde_json.workspace = true
