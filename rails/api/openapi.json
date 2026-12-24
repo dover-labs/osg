@@ -1,0 +1,18 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "OSG Unison Reference API", "version": "0.1.0", "license": { "name": "Apache-2.0" } },
+  "paths": {
+    "/health": { "get": { "summary": "Stateless liveness check", "responses": { "200": { "description": "OK" } } } },
+    "/rails/manifest.json": { "get": { "summary": "Neutral rail manifest (dover.rail/1)", "responses": { "200": { "description": "OK" } } } },
+    "/v1/capabilities": { "get": { "summary": "List opt-in rail categories and nested adapters", "responses": { "200": { "description": "OK" } } } },
+    "/v1/forks": { "get": { "summary": "List interpretive forks for a jurisdiction slice", "responses": { "200": { "description": "OK" } } } },
+    "/v1/provisions": { "get": { "summary": "Read statutory provisions for a jurisdiction slice", "responses": { "200": { "description": "OK" } } } },
+    "/v1/eval": { "post": { "summary": "Evaluate an OSG regulation case via local osg-engine", "responses": { "200": { "description": "OK" } } } },
+    "/v1/validate/exchange": { "post": { "summary": "Validate an .osg.json exchange bundle", "responses": { "200": { "description": "OK" } } } },
+    "/v1/verify/model-manifest": { "post": { "summary": "Verify osg.model-manifest/1 and storage receipts", "responses": { "200": { "description": "OK" } } } },
+    "/v1/prepare/anchor": { "post": { "summary": "Build unsigned chain anchor intent", "responses": { "200": { "description": "OK" } } } },
+    "/v1/verify/receipt": { "post": { "summary": "Verify chain anchor receipt offline", "responses": { "200": { "description": "OK" } } } },
+    "/v1/prepare/storage": { "post": { "summary": "Prepare unsigned storage intent", "responses": { "200": { "description": "OK" } } } },
+    "/v1/verify/storage": { "post": { "summary": "Verify content-addressed storage receipt offline", "responses": { "200": { "description": "OK" } } } }
+  }
+}

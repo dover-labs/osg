@@ -1,0 +1,194 @@
+{
+  "schema": "dover.rail/1",
+  "id": "dover.osg.rails",
+  "slug": "osg-rails",
+  "name": "OSG Unison Opt-In Rails",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "summary": "Opt-in unison Reference MCP, stateless HTTP API, unsigned chain-anchor, and content-addressed storage rails for OSG.",
+  "description": "Deterministic statutory rule evaluation, fork/provision inspection, .osg.json validation, open AI model weight manifest verification, and unsigned chain/storage intents.",
+  "author": {
+    "name": "Dover Labs",
+    "url": "https://doverlabs.xyz"
+  },
+  "repository": "https://github.com/dover-labs/osg",
+  "privacyNote": "Offline and read-only by default. Never generates keys, never holds spend keys, and never broadcasts transactions.",
+  "entrypoints": {
+    "mcpStdio": {
+      "transport": "mcp_stdio",
+      "command": "node",
+      "args": [
+        "rails/agentic/mcp-server.mjs",
+        "--offline",
+        "--read-only"
+      ]
+    },
+    "mcpHttp": {
+      "transport": "mcp_http",
+      "defaultUrl": "http://127.0.0.1:4310/mcp"
+    },
+    "cliJson": {
+      "transport": "cli_json",
+      "command": "node",
+      "args": [
+        "rails/agentic/cli.mjs",
+        "--json",
+        "--offline"
+      ]
+    },
+    "httpApi": {
+      "transport": "http_json",
+      "command": "node",
+      "args": [
+        "rails/api/http-server.mjs"
+      ],
+      "openapi": "rails/api/openapi.json"
+    }
+  },
+  "capabilities": {
+    "readOnlyDefault": true,
+    "network": "none",
+    "airGapCompatible": true,
+    "filesystem": "read_scoped",
+    "spawnsProcess": true,
+    "backgroundWork": "none",
+    "touchesCrypto": true,
+    "unsignedOnly": true,
+    "noSpendKeys": true,
+    "inAppKeyGeneration": false,
+    "writeRequiresApproval": true,
+    "mutatingVerbs": [
+      "store_blob_local"
+    ],
+    "approvalLockFor": [
+      "anchor*",
+      "broadcast*",
+      "publish*",
+      "send*",
+      "sign*",
+      "spend*",
+      "store*",
+      "submit*",
+      "transfer*",
+      "withdraw*"
+    ]
+  },
+  "categories": {
+    "agentic": [
+      "mcp",
+      "cli-json"
+    ],
+    "api": [
+      "http"
+    ],
+    "chain": [
+      "evm",
+      "sui",
+      "bitcoin",
+      "solana"
+    ],
+    "storage": [
+      "local-cas",
+      "walrus",
+      "ipfs",
+      "arweave",
+      "filecoin"
+    ],
+    "attestation": [
+      "aws-nitro",
+      "jev-asic",
+      "dcgm-gpu"
+    ],
+    "metering": [
+      "x402",
+      "l402"
+    ]
+  },
+  "tools": [
+    {
+      "name": "list_rails_capabilities",
+      "summary": "List opt-in rail categories and nested adapters.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "eval_regulation_case",
+      "summary": "Evaluate deterministic OSG Module 01 regulation case via local osg-engine.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "list_forks",
+      "summary": "List recorded interpretive forks for a jurisdiction slice.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "get_provision",
+      "summary": "Read statutory provisions for a jurisdiction slice.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "validate_exchange_bundle",
+      "summary": "Validate .osg.json exchange bundle and compute canonical digest.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "verify_model_manifest",
+      "summary": "Verify osg.model-manifest/1 open-weights manifest and bound storage receipts.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "prepare_osg_anchor_tx",
+      "summary": "Build unsigned OSG artifact anchor transaction intent.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "verify_chain_receipt",
+      "summary": "Verify OSG chain anchor receipt offline.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "prepare_storage_put_intent",
+      "summary": "Prepare unsigned content-addressed storage intent.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "verify_storage_receipt",
+      "summary": "Verify content-addressed storage receipt offline.",
+      "mutating": false,
+      "readOnlyHint": true,
+      "openWorldHint": false
+    },
+    {
+      "name": "store_blob_local",
+      "summary": "Write blob into a scoped local content-addressed store.",
+      "mutating": true,
+      "readOnlyHint": false,
+      "openWorldHint": false
+    }
+  ],
+  "tags": [
+    "open-source-government",
+    "statutory-rules",
+    "open-weights",
+    "content-addressed",
+    "unsigned-intents"
+  ],
+  "digestSha256": "678e0fc3ff56ebeeaed41986b51fc3cd745838883190ba6f069ca29bd0c8e323"
+}

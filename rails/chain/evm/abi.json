@@ -1,0 +1,15 @@
+{
+  "OsgGovernanceAnchor": [
+    {
+      "type": "function",
+      "name": "anchorArtifact",
+      "stateMutability": "nonpayable",
+      "inputs": [
+        { "name": "artifactDigest", "type": "bytes32" },
+        { "name": "kind", "type": "uint8" },
+        { "name": "jurisdictionHash", "type": "bytes32" }
+      ],
+      "outputs": []
+    }
+  ]
+}

@@ -57,6 +57,10 @@ node modules/decisions-wasm/tests/wasm_runtime.mjs
 - Contact: `hi@doverlabs.xyz`
 - OpenPGP fingerprint: `0F7F B9F3 447A A7D4 BEAB C4CA 3FCE BADC 1A41 466A`
 
+## Optional Rails
+
+Opt-in agentic (Reference MCP server and JSON CLI), stateless Reference HTTP API, chain-anchor, content-addressed storage, attestation, and metering adapters live under [`rails/`](rails/README.md). Core Rust engines and zero-import WebAssembly builds remain offline and zero-dependency.
+
 ## License
 
 Apache-2.0. See `LICENSE` and `NOTICE`.
